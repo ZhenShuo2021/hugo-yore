@@ -1,5 +1,4 @@
 {{- $noop := .Inner -}}
-{{- $exclusive := .Get "exclusive" | partial "lib/tobool.html" -}}
 {{- $separated := .Get "separated" | partial "lib/tobool.html" -}}
 <div
 	class="{{ if $separated -}}

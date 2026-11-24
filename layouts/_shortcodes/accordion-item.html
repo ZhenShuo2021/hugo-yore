@@ -1,10 +1,8 @@
 {{- $title := .Get "title" -}}
 {{- $open := .Get "open" | partial "lib/tobool.html" -}}
-{{- $exclusive := .Parent.Get "exclusive" | partial "lib/tobool.html" -}}
 {{- $separated := .Parent.Get "separated" | partial "lib/tobool.html" -}}
 <details
 	class="group/item {{ if $separated }}border-border overflow-hidden rounded-xl border shadow-sm{{ end }}"
-	{{- if $exclusive }}name="accordion-{{ .Parent.Ordinal }}"{{ end }}
 	{{- if $open }}open{{ end }}>
 	<summary
 		class="group-open/item:bg-muted text-foreground hover:bg-muted flex w-full cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-sm font-medium transition-colors duration-(--dur-150) focus-visible:rounded-[0.7rem] focus-visible:outline-offset-[-1px] [&::-webkit-details-marker]:hidden">

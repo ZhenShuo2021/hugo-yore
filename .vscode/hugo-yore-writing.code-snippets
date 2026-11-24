@@ -117,7 +117,7 @@
 		"scope": "markdown",
 		"prefix": "yore-accordion",
 		"body": [
-			"{{% accordion${1: exclusive=true}${2: separated=true} %}}",
+			"{{% accordion${2: separated=true} %}}",
 			"",
 			"  {{< accordion-item title=\"${3:Question one?}\" >}}",
 			"",
@@ -133,7 +133,7 @@
 			"",
 			"{{% /accordion %}}"
 		],
-		"description": "Accordion shortcode: collapsible content panels. exclusive closes other panels when one opens; separated renders bordered cards."
+		"description": "Accordion shortcode: collapsible content panels."
 	},
 
 	"Yore Accordion Item (single)": {

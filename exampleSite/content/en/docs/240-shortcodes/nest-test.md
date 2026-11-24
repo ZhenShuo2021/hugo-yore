@@ -201,57 +201,6 @@ $$
   {{< /tab >}}
 {{% /tabs %}}
 
-## Cols
-
-<!-- 1 -->
-
-article, masonry
-
-{{% cols %}}
-
-{{< article path="/docs/80-getting-started" >}}
-
-<!-- cell -->
-
-{{< masonry columns="2" >}}
-
-- src: /img/04.webp
-  alt: Parapet
-  caption: "cap!!!"
-- src: /img/05.webp
-  alt: Wing
-  caption: "!@#$%^&*()_+`~"
-
-{{< /masonry >}}
-
-{{% /cols %}}
-
-<!-- 2 -->
-
-chart
-
-{{% cols %}}
-
-{{< chart >}}
-option = {
-  xAxis:{type:'category',data:['A','B','C']},
-  yAxis:{type:'value'},
-  series:[{data:[1,2,3],type:'line'}]
-};
-{{< /chart >}}
-
-<!-- cell -->
-
-{{< chart >}}
-option = {
-  xAxis:{type:'category',data:['A','B','C']},
-  yAxis:{type:'value'},
-  series:[{data:[1,2,3],type:'line'}]
-};
-{{< /chart >}}
-
-{{% /cols %}}
-
 ## MathJax Extension Tests
 
 ### boldsymbol

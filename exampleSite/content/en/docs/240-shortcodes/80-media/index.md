@@ -207,37 +207,6 @@ The `float` shortcode wraps arbitrary content with text flowing around it, float
 
 Use `{{%/* float-clear */%}}` to cancel the float effect.
 
-## Cols
-
-`cols` shortcode allows you to create flexible multi-column layouts with custom widths and optional responsive behaviors. Note that it uses markdown notation (`{{%/*  */%}}`).
-
-| Parameter | Description |
-| --- | --- |
-| `widths` | **Optional.** Comma-separated list of column widths (e.g., `30%,70%`). If not specified, columns are evenly distributed. |
-| `rwd` | **Optional.** Responsive web design (rwd) controls responsive behavior. When `true`, columns stack vertically on small screens and display horizontally on larger screens. Default: `true` |
-
-```md
-{{%/* cols widths="70%,30%" rwd=false %}}
-
-![](/img/01.webp)
-
-<!-- cell -->
-
-Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.
-
-{{% /cols */%}}
-```
-
-{{% cols widths="70%,30%" rwd=false %}}
-
-![](/img/01.webp)
-
-<!-- cell -->
-
-Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.
-
-{{% /cols %}}
-
 ## Carousel
 
 The `carousel` shortcode displays an image carousel with a main viewport, navigation buttons, and a scrollable thumbnail strip. The inner content uses YAML format to define images.

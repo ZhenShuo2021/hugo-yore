@@ -1,10 +1,6 @@
 {{ $schemeName := site.Params.themeColorScheme | default "latex" }}
 @import "./schemes/{{ lower $schemeName }}.css";
 
-{{ with resources.Get "yore/core/css/imports.css" | resources.ExecuteAsTemplate "foo" . }}
-  {{ .Content }}
-{{ end }}
-
 {{ if not site.Params.hugoTailwind }}
   @import "../tailwind/compiled.css";
 {{ end }}

@@ -24,7 +24,7 @@ Merge every page of your documentation into one PDF with `hugo-yore-pdf`. The PD
 Install [Node.js](https://nodejs.org/en/download) 18.14 or later. Then install the tarball from the [GitHub Release](https://github.com/ZhenShuo2021/hugo-yore/releases) as a development dependency:
 
 ```bash
-npm install -D https://github.com/ZhenShuo2021/hugo-yore/releases/download/v0.14.0/hugo-yore-pdf-0.14.0.tgz
+npm install -D https://github.com/ZhenShuo2021/hugo-yore/releases/download/v0.15.0/hugo-yore-pdf-0.15.0.tgz
 ```
 
 Use the same version as your theme. To upgrade, replace the version in the URL, for example `vX.Y.Z` and `hugo-yore-pdf-X.Y.Z.tgz`.

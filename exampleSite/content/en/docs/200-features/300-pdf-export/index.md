@@ -26,7 +26,7 @@ Example:
 Install [Node.js](https://nodejs.org/en/download) 18.14 or later. Then install the tarball from the [GitHub Release](https://github.com/ZhenShuo2021/hugo-yore/releases) as a development dependency:
 
 ```bash
-npm install -D https://github.com/ZhenShuo2021/hugo-yore/releases/download/v0.15.1/hugo-yore-pdf-0.15.1.tgz
+npm install -D https://github.com/ZhenShuo2021/hugo-yore/releases/download/v0.15.2/hugo-yore-pdf-0.15.2.tgz
 ```
 
 Use the same version as your theme. To upgrade, replace the version in the URL, for example `vX.Y.Z` and `hugo-yore-pdf-X.Y.Z.tgz`.

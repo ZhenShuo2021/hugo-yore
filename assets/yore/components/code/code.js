@@ -9,7 +9,7 @@ const iconCopy = `<svg class="copy-icon" aria-hidden="true" width="1.5em" height
 const iconCheck = `<svg class="check-icon" aria-hidden="true" width="1.5em" height="1.5em" stroke-width="1.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13L9 17L19 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 const statusRegion = document.createElement('div');
-statusRegion.className = 'copy-status';
+statusRegion.className = 'sr-only';
 statusRegion.setAttribute('role', 'status');
 statusRegion.setAttribute('aria-atomic', 'true');
 document.body.appendChild(statusRegion);

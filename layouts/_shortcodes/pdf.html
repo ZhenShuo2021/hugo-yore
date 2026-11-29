@@ -16,8 +16,7 @@
 {{ end -}}
 {{- $frameTitle := $title | default (printf "PDF: %s" (path.Base $src)) -}}
 <div class="pdf-embed">
-	<iframe src="{{ $u }}" title="{{ $frameTitle }}" width="100%" height="{{ $height }}" loading="lazy"></iframe>
-	<p class="pdf-embed__fallback text-sm">
+	<iframe src="{{ $u }}" title="{{ $frameTitle }}" width="100%" height="{{ $height }}" loading="lazy">
 		<a href="{{ $downloadURL }}" target="_blank" rel="noopener">Open PDF</a>
-	</p>
+	</iframe>
 </div>

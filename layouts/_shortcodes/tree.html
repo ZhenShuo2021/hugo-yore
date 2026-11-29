@@ -8,7 +8,7 @@
 		open      (string, optional) - set to "false" to collapse all folders by default
 
 	Line format: name  comment  flags
-		Comment: 2 or more spaces after the name, or a #
+		Comment: a # after the name (only the first # is the marker)
 		Flags: zero or more at the end of the line, each starting with @
 			@dir     Force a folder (e.g. an empty folder)
 			@file    Force a file (only overrides a trailing slash, items with children stay folders)
@@ -49,7 +49,7 @@
 		{{- $prefixLen := strings.RuneCount (index $m 1) -}}
 	{{- /* 其餘內容（檔名、註解和設定） */ -}}
 		{{- $rest := index $m 2 -}}
- 
+
 		{{- /* 用每行的前綴長度計算深度
 			核心概念是用長度變化檢查是否是祖先（同一路徑）
 
@@ -65,7 +65,7 @@
 		{{- end -}}
 		{{- $depth := len $kept -}}
 		{{- $stack = $kept | append $prefixLen -}}
- 
+
 		{{- /* 移除行尾設定 */ -}}
 		{{- $name := trim $rest " \t" -}}
 		{{- $flags := slice -}}
@@ -73,16 +73,16 @@
 			{{- $flags = findRE `@[a-z]+` (index . 0) -}}
 			{{- $name = replaceRE $flagRE "" $name 1 -}}
 		{{- end -}}
- 
+
 		{{- /* 移除無內容的註解 */ -}}
-		{{- $name = replaceRE `\s+#+\s*$` "" $name 1 -}}
- 
+		{{- $name = replaceRE `^([^#]*?)\s+#\s*$` "$1" $name 1 -}}
+
 		{{- $comment := "" -}}
-		{{- with findRESubmatch `^(.+?)(?:\s+#\s*|\s{2,})(.+)$` $name 1 -}}
+		{{- with findRESubmatch `^(.+?)\s+#\s*(.+)$` $name 1 -}}
 			{{- $name = index (index . 0) 1 -}}
 			{{- $comment = index (index . 0) 2 -}}
 		{{- end -}}
- 
+
 		{{- /* 輸出每行的資訊如深度、設定等等 */ -}}
 		{{- $items = $items | append (dict "name" (strings.TrimSuffix "/" $name) "depth" $depth "slash" (hasSuffix $name "/") "comment" $comment "flags" $flags) -}}
 	{{- end -}}

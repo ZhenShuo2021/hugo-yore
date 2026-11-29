@@ -69,7 +69,6 @@ Files in `assets`:
 
 | File | Description |
 |---|---|
-| `css/imports.css` | Loaded at the beginning of all CSS files and bundled into the full CSS |
 | `css/custom.css` | Loaded at the end of all CSS files and bundled into the full CSS |
 {class="no-wrap-table"}
 

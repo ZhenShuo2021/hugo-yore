@@ -129,23 +129,6 @@
 		"description": "Clear float in both side."
 	},
 
-	"Yore Cols": {
-		"scope": "markdown",
-		"prefix": "yore-cols",
-		"body": [
-			"{{% cols widths=\"${1:70%,30%}\" rwd=${2|true,false|} %}}",
-			"",
-			"${3:Column one content.}",
-			"",
-			"<!-- cell -->",
-			"",
-			"${4:Column two content.}",
-			"",
-			"{{% /cols %}}"
-		],
-		"description": "Flexible multi-column layout. Must use markdown notation."
-	},
-
 	"Yore Carousel": {
 		"scope": "markdown",
 		"prefix": "yore-carousel",

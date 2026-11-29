@@ -368,7 +368,7 @@ The `accordion` shortcode renders a collapsible list of content panels, useful f
 **Example:**
 
 `````md
-{{%/* accordion exclusive=true separated=true %}}
+{{%/* accordion separated=true %}}
 
   {{< accordion-item title="What is this *framework* built on?" >}}
 
@@ -391,7 +391,7 @@ The `accordion` shortcode renders a collapsible list of content panels, useful f
 {{% /accordion */%}}
 `````
 
-{{% accordion exclusive=true separated=true %}}
+{{% accordion separated=true %}}
 
   {{< accordion-item title="What is this *framework* built on?" >}}
 

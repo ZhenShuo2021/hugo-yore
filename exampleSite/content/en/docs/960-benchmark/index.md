@@ -7,7 +7,7 @@ description: "Build time benchmarks of Yore against Docusaurus, Hextra, Doks, St
 tags: ["benchmark", "performance"]
 ---
 
-Tests the most common three-column documentation layout: left navigation, main content, and a right-side TOC. Uses [zachleat/bench-framework-markdown](https://github.com/zachleat/bench-framework-markdown) with a dataset of 4000 pages.
+Tests the most common three-column documentation layout: left navigation, main content, and a right-side TOC. Uses [zachleat/bench-framework-markdown](https://github.com/zachleat/bench-framework-markdown) with a dataset of 4000 pages. All tests ran on an M1 MacBook Pro with 8 GB of memory.
 
 | Framework | Version | Build time |
 | --- | --- | --- |

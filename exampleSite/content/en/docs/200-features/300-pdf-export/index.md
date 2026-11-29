@@ -17,7 +17,9 @@ tags: ["guide", "pdf"]
 
 Merge every page of your documentation into one PDF with `hugo-yore-pdf`. The PDF includes a table of contents, bookmarks, page numbers, and internal links that work within the file.
 
-<a href="/docs.pdf" data-no-swup>Example</a>
+Example:
+
+{{< pdf src="/docs.pdf" title="Yore documentation PDF example" page="1" height="600px" >}}
 
 ## Step 1: Install the package
 

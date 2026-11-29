@@ -5,7 +5,7 @@
 
 ## Contents of This Section (Auto Generated)
 
-{{ range .RegularPages }}
+{{ range .Pages }}
 {{- with .OutputFormats.Get "markdown" }}
 - {{ .Permalink }}
 {{- end -}}

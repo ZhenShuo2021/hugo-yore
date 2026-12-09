@@ -60,6 +60,8 @@ outputs: # Custom output formats per page type
     - backlinks
     - knowledge-graph
     - markdown
+    - llms
+    - llms-full
   section:
     - HTML
     - RSS
@@ -352,6 +354,8 @@ languages:
         - backlinks
         - knowledge-graph
         - markdown
+        - llms
+        - llms-full
         - headers
       section:
         - HTML

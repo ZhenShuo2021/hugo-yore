@@ -13,7 +13,7 @@
 	],
 	"overrides": [
 		{
-			"files": ["*.html"],
+			"files": ["*.html", "home.llms*.txt"],
 			"options": {
 				"useTabs": true,
 				"parser": "go-template",

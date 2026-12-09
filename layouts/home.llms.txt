@@ -1,0 +1,70 @@
+{{- /* llms.txt v2: https://llmstxt.org. Every line is printed with printf so no literal Markdown sits between template actions. */ -}}
+{{- printf "# %s\n\n" (site.Title | plainify) -}}
+{{- with site.Params.description -}}
+	{{- if ne . site.Title -}}
+		{{- printf "> %s\n\n" (. | plainify) -}}
+	{{- end -}}
+{{- end -}}
+{{- if .OutputFormats.Get "markdown" -}}
+	{{- print "Every page is available as Markdown. Append `index.md` to a page URL.\n\n" -}}
+{{- end -}}
+{{- range where .Sections "Type" "ne" "random" -}}
+	{{- template "llmsSection" (dict "section" . "level" 2) -}}
+{{- end -}}
+{{- with .Translations -}}
+	{{- print "## Languages\n\n" -}}
+	{{- range . -}}
+		{{- $t := . -}}
+		{{- with .OutputFormats.Get "llms" -}}
+			{{- printf "- [%s](%s)\n" $t.Language.Label .Permalink -}}
+		{{- end -}}
+	{{- end -}}
+	{{- print "\n" -}}
+{{- end -}}
+{{- with .OutputFormats.Get "llms-full" -}}
+	{{- printf "## Optional\n\n- [llms-full.txt](%s): Every page in one Markdown file. Large.\n\n" .Permalink -}}
+{{- end -}}
+
+{{- /* Heading depth follows section depth, so any docs layout (API, CLI, SDK, ...) is covered. */ -}}
+{{- define "llmsSection" -}}
+	{{- $s := .section -}}
+	{{- $level := .level -}}
+	{{- $pages := where $s.RegularPages "Params.pageNoList" "ne" true -}}
+	{{- $hasBody := strings.TrimSpace $s.RawContent -}}
+	{{- $listIndex := and $hasBody (not ($s.Param "pageNoList")) -}}
+	{{- if or $listIndex $pages (where $s.RegularPagesRecursive "Params.pageNoList" "ne" true) -}}
+		{{- printf "%s %s\n\n" (strings.Repeat $level "#") ($s.Title | plainify) -}}
+		{{- if not $hasBody -}}
+			{{- with $s.Description -}}
+				{{- printf "%s\n\n" (. | plainify) -}}
+			{{- end -}}
+		{{- end -}}
+		{{- if $listIndex -}}
+			{{- template "llmsEntry" $s -}}
+		{{- end -}}
+		{{- range $pages -}}
+			{{- template "llmsEntry" . -}}
+		{{- end -}}
+		{{- print "\n" -}}
+	{{- end -}}
+	{{- range $s.Sections -}}
+		{{- template "llmsSection" (dict "section" . "level" (cond (lt $level 6) (add $level 1) 6)) -}}
+	{{- end -}}
+{{- end -}}
+
+{{- /* Entry URL priority: link param, markdown output, HTML page. */ -}}
+{{- define "llmsEntry" -}}
+	{{- $url := .Permalink -}}
+	{{- with .Param "link" -}}
+		{{- $url = cond (partial "lib/is-external" .) . (. | absURL) -}}
+	{{- else -}}
+		{{- with $.OutputFormats.Get "markdown" -}}
+			{{- $url = .Permalink -}}
+		{{- end -}}
+	{{- end -}}
+	{{- $note := "" -}}
+	{{- with .Description -}}
+		{{- $note = printf ": %s" (. | plainify | replaceRE "\\s+" " ") -}}
+	{{- end -}}
+	{{- printf "- [%s](%s)%s\n" (.LinkTitle | plainify) $url $note -}}
+{{- end -}}

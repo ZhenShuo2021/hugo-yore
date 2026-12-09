@@ -1,27 +1,23 @@
+{{- /* <!-- rumdl-disable --> */ -}}
 {{- .Title | replaceRE "\n" " " | printf "# %s\n" -}}
 {{- .RawContent -}}
-
-{{ if .IsSection }}
+{{- if .IsSection }}
+{{- $pages := cond (eq (.Param "listScope" | default "section") "site") site.RegularPages .Pages }}
 
 ## Contents of This Section (Auto Generated)
-
-{{ range .Pages }}
-{{- with .OutputFormats.Get "markdown" }}
+{{ range $pages }}
+	{{- with .OutputFormats.Get "markdown" }}
 - {{ .Permalink }}
-{{- end -}}
+	{{- end }}
 {{- end }}
-{{- else }}
-
-{{ if not .IsHome }}
+{{- else if not .IsHome }}
 
 ## Ancestors of This Page (Auto Generated)
-
 {{ range .Ancestors }}
-{{ if not .IsHome }}
-{{- with .OutputFormats.Get "markdown" }}
+	{{- if not .IsHome }}
+		{{- with .OutputFormats.Get "markdown" }}
 - {{ .Permalink }}
-{{- end -}}
-{{- end -}}
+		{{- end }}
+	{{- end }}
 {{- end }}
-{{- end -}}
 {{- end -}}

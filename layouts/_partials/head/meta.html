@@ -20,6 +20,11 @@
 	-}}
 {{- end -}}
 
+{{- /* llms.txt v2: describedby points to the llms.txt covering this page */ -}}
+{{- with site.Home.OutputFormats.Get "llms" -}}
+	<link rel="describedby" type="text/plain" href="{{ .RelPermalink }}">
+{{- end -}}
+
 {{- /* Me */ -}}
 {{- with site.Store.Get "siteAuthor" -}}
 	<meta name="author" content="{{ .LinkTitle }}">

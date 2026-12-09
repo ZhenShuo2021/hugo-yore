@@ -66,6 +66,8 @@ outputs: # Custom output formats per page type
     - RSS
     - backlinks
     - markdown
+    - llms
+    - llms-full
   section:
     - HTML
     - RSS

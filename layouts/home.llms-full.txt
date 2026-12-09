@@ -1,0 +1,9 @@
+{{- /* llms-full.txt: every page with a markdown output, concatenated. */ -}}
+{{- printf "# %s\n\n" (site.Title | plainify) -}}
+{{- range where (where site.RegularPages "Type" "ne" "random") "Params.pageNoList" "ne" true -}}
+	{{- $p := . -}}
+	{{- with .OutputFormats.Get "markdown" -}}
+		{{- printf "=== %s ===\n" $p.Permalink -}}
+		{{- printf "# %s\n%s\n\n" ($p.Title | replaceRE "\n" " ") $p.RawContent -}}
+	{{- end -}}
+{{- end -}}

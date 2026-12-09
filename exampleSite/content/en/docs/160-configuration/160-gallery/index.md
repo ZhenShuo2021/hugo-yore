@@ -30,11 +30,11 @@ Accepted fields for individual pages of type `gallery`. All settings can be over
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `link` | `boolean` | URL link to any internal or external page. |
+| `link` | `string` | URL link to any internal or external page. |
 | `breadcrumb` | `boolean` | Show breadcrumb navigation above the page title. Not shown unless explicitly enabled. |
 | `galleryPageLead` | `string` | A short lead paragraph shown below the title. |
 | `pageShowMeta` | `boolean` | Show the publish date below the title. |
-| `pageNoList` | `boolean` | Exclude this page from search indexing and from list views. |
+| `pageNoList` | `boolean` | Exclude this page from search indexing, list views, and `llms.txt`. |
 
 ## Section configuration
 

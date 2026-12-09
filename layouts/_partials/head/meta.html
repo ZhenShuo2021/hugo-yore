@@ -1,5 +1,5 @@
 {{- /* Metadata */ -}}
-{{- with (.Params.Description | default .Params.Summary) | default site.Params.description -}}
+{{- with (.Description | default .Params.Summary) | default site.Params.description -}}
 	<meta name="description" content="{{ . }}">
 {{- end -}}
 {{- with or .Params.metaRobots site.Params.metaRobots -}}

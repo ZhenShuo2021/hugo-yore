@@ -32,7 +32,7 @@
 		"mainEntity": {
 			"@type": "Person",
 			"name": "{{ .Title }}",
-			{{- with .Params.description }}"description": "{{ . | plainify }}",{{ end }}
+			{{- with .Description }}"description": "{{ . | plainify }}",{{ end }}
 			{{- with .Params.portrait -}}
 				{{- with (or (page.Resources.Get .) (resources.Get .)) -}}
 					"image": "{{ .Permalink }}",

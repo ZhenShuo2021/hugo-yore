@@ -1,4 +1,3 @@
-/* appearance switcher: show only the icon matching the current mode */
 .yr-appearance-icon {
 	display: none;
 	align-items: center;
@@ -10,26 +9,7 @@ html[data-appearance='device'] .yr-appearance-icon[data-mode='device'] {
 	display: inline-flex;
 }
 
-/* external link */
-.external-link {
-	text-wrap: nowrap;
-}
-.external-link svg {
-	display: inline;
-	vertical-align: middle;
-	position: relative;
-	top: -0.1em;
-}
-
-/* Divider is generated, the empty alt keeps it out of the accessibility tree */
 .breadcrumb > li + li::before {
 	content: '\00a0/\00a0';
 	content: '\00a0/\00a0' / '';
-}
-.breadcrumb a:hover,
-.breadcrumb a:focus-visible {
-	text-decoration: underline;
-}
-.breadcrumb a[aria-current='page'] {
-	font-weight: 600;
 }

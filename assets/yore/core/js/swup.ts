@@ -7,12 +7,6 @@ import SwupPreloadPlugin from '../../lib/swup/preload-plugin/index.modern.js';
 // The bundled copy in lib has no typings, so reuse the ones from the swup package
 const Swup = SwupModule as unknown as typeof SwupInstance;
 
-// `navigating` and `currentHistoryIndex` are protected in swup's typings, so expose them for the bfcache fix
-interface SwupInternals {
-	navigating: boolean;
-	currentHistoryIndex: number;
-}
-
 export function init() {
 	const swup: SwupInstance = new Swup({
 		containers: ['#main-content'],
@@ -34,21 +28,16 @@ export function init() {
 	});
 	window.swup = swup;
 
-	// 404 handling and its bfcache fix
+	// 404 handling
 	swup.hooks.replace('fetch:request', async (visit, args, defaultHandler) => {
 		const response = await defaultHandler!(visit, args);
 		if (response.status === 404) throw new Error(`404: ${args.url}`);
 		return response;
 	});
-	window.addEventListener('pageshow', (event) => {
-		if (!event.persisted) return;
-		const internals = swup as unknown as SwupInternals;
-		internals.navigating = false;
-		swup.options.skipPopStateHandling = swup.defaults.skipPopStateHandling;
-		swup.location = new (swup.location.constructor as new (url: string) => typeof swup.location)(
-			window.location.href,
-		);
-		internals.currentHistoryIndex = window.history.state?.index ?? 1;
+
+	// A failed visit leaves a half-replaced DOM and no popstate listener, so reload instead of repairing it from bfcache
+	swup.hooks.before('visit:fail', () => {
+		window.addEventListener('pageshow', () => location.reload(), { once: true });
 	});
 
 	// patch anchor link history

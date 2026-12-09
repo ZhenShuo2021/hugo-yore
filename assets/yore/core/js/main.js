@@ -33,6 +33,7 @@ import '../../components/external-link-warning/external-link-warning.js';
 import '../../components/header/hide-header.js';
 {{ end }}
 import '../../components/header/mobile-menu.js';
+import '../../components/header/responsive-header.js';
 import '../../components/header/nested-menu.js';
 import '../../components/print/print.js';
 

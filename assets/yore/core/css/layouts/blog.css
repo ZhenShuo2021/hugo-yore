@@ -1,7 +1,3 @@
-:root {
-	--yore-site-padding-x: 1rem;
-}
-
 .base-spacing {
 	padding-block: 4rem;
 	padding-inline: var(--yore-site-padding-x);

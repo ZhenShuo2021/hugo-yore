@@ -37,21 +37,12 @@ html {
 
 /* better table */
 [data-table-wrapper] {
-	--table-border-strong: #2c2c2a;
-	--table-border-row: #e8e7e2;
-	--table-hover-bg: #f3f3f3;
-
 	overflow: auto;
 	max-width: 100%;
 	width: 100%;
 	margin-top: 1.5em;
 	margin-bottom: 1.5em;
 	border: 1px solid var(--gray-border);
-}
-[data-theme='dark'] [data-table-wrapper] {
-	--table-border-strong: #e8e7e2;
-	--table-border-row: #35342f;
-	--table-hover-bg: #2a2a29;
 }
 [data-table-wrapper] table {
 	border-collapse: collapse;

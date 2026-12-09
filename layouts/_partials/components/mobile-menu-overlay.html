@@ -5,7 +5,7 @@
 	site.Params.accessibilityEnabled
 -}}
 	<dialog id="mobile-menu-overlay" closedby="any" class="yr-dialog-overlay open:flex open:flex-col">
-		<div class="max-h-[calc(100dvh-2rem)] scrollbar-gutter-stable overflow-y-auto px-6 py-8">
+		<div class="max-h-[calc(100dvh-2rem)] scrollbar-gutter-stable overflow-y-auto px-[min(1.5rem,5vw)] py-8">
 			<div class="mb-8 flex items-center justify-end gap-4">
 				<button
 					id="mobile-menu-close"
@@ -39,11 +39,11 @@
 		{{- end -}}
 
 		{{- range first $breakPoint $allMenus -}}
-			<div class="grid grid-cols-[1fr_auto] items-start px-2">
+			<div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-2 px-[min(0.5rem,2vw)]">
 				<a
 					href="{{ or .Params.URL .URL }}"
 					{{ with or .Name .Params.icon }}aria-label="{{ . }}"{{ end }}
-					class="group text-foreground hover:text-link-hover col-start-1 row-start-1 flex min-w-0 items-center gap-4 py-1 transition-colors">
+					class="group text-foreground hover:text-link-hover col-start-1 row-start-1 flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 py-1 transition-colors">
 					{{- .Pre -}}
 					{{- with .Params.icon -}}
 						<span class="flex h-8 w-8 shrink-0 items-center justify-center text-2xl">
@@ -72,14 +72,14 @@
 					<div
 						id="{{ $submenuId }}-content"
 						data-mobile-submenu-content
-						class="invisible col-span-2 col-start-1 row-start-2 grid grid-rows-[0fr] transition-[visibility,grid-template-rows] duration-(--dur-300) [&.is-expanded]:visible [&.is-expanded]:grid-rows-[1fr]">
-						<div class="overflow-hidden">
-							<div class="ms-7 mt-4 space-y-1">
+						class="invisible col-span-2 col-start-1 row-start-2 grid grid-cols-[minmax(0,1fr)] grid-rows-[0fr] transition-[visibility,grid-template-rows] duration-(--dur-300) [&.is-expanded]:visible [&.is-expanded]:grid-rows-[1fr]">
+						<div class="min-w-0 overflow-hidden">
+							<div class="ms-[min(1.75rem,5vw)] mt-4 space-y-1">
 								{{- range .Children -}}
 									<a
 										href="{{ or .Params.URL .URL }}"
 										{{ with or .Name .Params.icon }}aria-label="{{ . }}"{{ end }}
-										class="text-foreground hover:text-link-hover flex min-w-0 items-center gap-3 rounded p-2 transition-colors">
+										class="text-foreground hover:text-link-hover flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 rounded p-2 transition-colors">
 										{{- .Pre -}}
 										{{- with .Params.icon -}}
 											<span class="flex h-5 w-5 shrink-0 items-center justify-center">
@@ -121,7 +121,7 @@
 		site.Params.accessibilityEnabled
 		(site.Store.Get "appearanceSwitcherEnabled")
 	-}}
-		<div class="yr-mobile-menu-footer">
+		<div class="yr-mobile-menu-footer flex-wrap">
 			{{- if site.Store.Get "appearanceSwitcherEnabled" -}}
 				<button
 					id="mobile-appearance-switcher"

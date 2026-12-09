@@ -50,7 +50,9 @@
 						<a
 							href="{{ site.Home.RelPermalink }}"
 							tabindex="-1"
-							class="text-foreground notranslate min-w-0 shrink truncate text-xl font-medium"
+							class="notranslate text-foreground {{ if site.Params.Logo -}}
+								max-xs:hidden
+							{{- end }} min-w-0 shrink truncate text-xl font-medium"
 							translate="no">
 							{{- or site.Params.headerTitle site.Title | safeHTML -}}
 						</a>

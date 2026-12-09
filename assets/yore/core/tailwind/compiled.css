@@ -283,6 +283,9 @@
   }
 }
 @layer utilities {
+  .\@container {
+    container-type: inline-size;
+  }
   .pointer-events-none {
     pointer-events: none;
   }
@@ -410,6 +413,9 @@
   }
   .container {
     width: 100%;
+    @media (width >= 19.5rem) {
+      max-width: 19.5rem;
+    }
     @media (width >= 40rem) {
       max-width: 40rem;
     }
@@ -548,6 +554,9 @@
   }
   .ms-\[1em\] {
     margin-inline-start: 1em;
+  }
+  .ms-\[min\(1\.75rem\,5vw\)\] {
+    margin-inline-start: min(1.75rem, 5vw);
   }
   .ms-auto {
     margin-inline-start: auto;
@@ -1243,9 +1252,6 @@
   .aspect-3\/4 {
     aspect-ratio: 3/4;
   }
-  .aspect-square {
-    aspect-ratio: 1 / 1;
-  }
   .size-3\.5 {
     width: calc(var(--spacing) * 3.5);
     height: calc(var(--spacing) * 3.5);
@@ -1323,6 +1329,9 @@
   }
   .max-h-dvh {
     max-height: 100dvh;
+  }
+  .min-h-\(--header-height\) {
+    min-height: var(--header-height);
   }
   .min-h-6 {
     min-height: calc(var(--spacing) * 6);
@@ -1465,14 +1474,14 @@
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
-  .grid-cols-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .grid-cols-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .grid-cols-\[1fr_auto\] {
-    grid-template-columns: 1fr auto;
+  .grid-cols-\[minmax\(0\,1fr\)\] {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .grid-cols-\[minmax\(0\,1fr\)_auto\] {
+    grid-template-columns: minmax(0,1fr) auto;
   }
   .grid-rows-\[0fr\] {
     grid-template-rows: 0fr;
@@ -1573,6 +1582,9 @@
   }
   .gap-x-2 {
     column-gap: calc(var(--spacing) * 2);
+  }
+  .gap-x-3 {
+    column-gap: calc(var(--spacing) * 3);
   }
   .gap-x-4 {
     column-gap: calc(var(--spacing) * 4);
@@ -1837,6 +1849,12 @@
   }
   .px-\[0\.625em\] {
     padding-inline: 0.625em;
+  }
+  .px-\[min\(0\.5rem\,2vw\)\] {
+    padding-inline: min(0.5rem, 2vw);
+  }
+  .px-\[min\(1\.5rem\,5vw\)\] {
+    padding-inline: min(1.5rem, 5vw);
   }
   .py-1 {
     padding-block: var(--spacing);
@@ -2500,6 +2518,23 @@
       animation: var(--animate-spin);
     }
   }
+  @media (width < 19.5rem) {
+    .max-xs\:hidden {
+      display: none;
+    }
+    .max-xs\:min-w-max {
+      min-width: max-content;
+    }
+    .max-xs\:gap-1 {
+      gap: var(--spacing);
+    }
+    .max-xs\:gap-2 {
+      gap: calc(var(--spacing) * 2);
+    }
+    .max-xs\:overflow-x-auto {
+      overflow-x: auto;
+    }
+  }
   @media (width >= 40rem) {
     .sm\:col-start-1 {
       grid-column-start: 1;
@@ -2579,6 +2614,14 @@
     }
     .lg\:grid-cols-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @container (width >= 18rem) {
+    .\@min-\[18rem\]\:aspect-square {
+      aspect-ratio: 1 / 1;
+    }
+    .\@min-\[18rem\]\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   .dark\:block:where([data-theme=dark], [data-theme=dark] *) {

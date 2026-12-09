@@ -1,4 +1,5 @@
 {{- /* Metadata */ -}}
+<meta name="text-scale" content="scale">
 {{- with (.Description | default .Params.Summary) | default site.Params.description -}}
 	<meta name="description" content="{{ . }}">
 {{- end -}}

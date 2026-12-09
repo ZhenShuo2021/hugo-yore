@@ -110,5 +110,14 @@ random:
 recent:
   show_more: Tampilkan lebih banyak
 require_js: JavaScript harus diaktifkan untuk menampilkan ini.
+search:
+  clear: Hapus
+  close: tutup
+  count: '{n} hasil'
+  error: Pencarian gagal
+  navigate: navigasi
+  none: Tidak ada hasil
+  select: pilih
+  toggle: buka/tutup
 stale_warning:
   text: Artikel ini sudah lama tidak diperbarui, sehingga sebagian informasinya mungkin sudah usang.

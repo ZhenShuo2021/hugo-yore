@@ -109,5 +109,14 @@ random:
 recent:
   show_more: 顯示更多
 require_js: 需要啟用 JavaScript 才能顯示。
+search:
+  clear: 清除
+  close: 關閉
+  count: '{n} 筆結果'
+  error: 搜尋失敗
+  navigate: 移動
+  none: 找不到結果
+  select: 選取
+  toggle: 開關
 stale_warning:
   text: 這篇文章已經有一段時間沒有更新，部分內容可能已經過時。

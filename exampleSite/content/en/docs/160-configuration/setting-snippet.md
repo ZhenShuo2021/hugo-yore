@@ -179,6 +179,13 @@ markup:
 # =============================================================================
 # Theme Parameters
 # =============================================================================
+search: # Hugo built-in search index, requires searchBackend: hugo in params
+  enable: true
+  fragments: true
+  includes:
+    - kind: page
+    - kind: section
+
 params:
   logo: /img/logo.svg # Path to the site logo image (assets/img/logo.svg -> /img/logo.svg)
   logoDark: /img/logo-dark.svg # Path to the dark mode logo
@@ -207,6 +214,7 @@ params:
 
   # search
   searchEnabled: true # Enable the site search feature
+  searchBackend: hugo # [pagefind | hugo] hugo uses the built-in search index (Hugo 0.172.0+)
 
   # Homepage
   homepageLayout: classic # Homepage layout style. [card | classic | void]

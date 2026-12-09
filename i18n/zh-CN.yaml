@@ -109,5 +109,14 @@ random:
 recent:
   show_more: 显示更多
 require_js: 需要启用 JavaScript 才能显示。
+search:
+  clear: 清除
+  close: 关闭
+  count: '{n} 条结果'
+  error: 搜索失败
+  navigate: 移动
+  none: 没有结果
+  select: 选择
+  toggle: 开关
 stale_warning:
   text: 这篇文章已经有一段时间没有更新，部分内容可能已经过时。

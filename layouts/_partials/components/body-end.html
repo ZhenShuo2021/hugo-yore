@@ -7,16 +7,69 @@
 {{- partial "components/a11y-overlay.html" . -}}
 
 {{- if site.Params.searchEnabled -}}
-	<pagefind-modal reset-on-close>
-		<pagefind-modal-header>
-			<pagefind-input></pagefind-input>
-		</pagefind-modal-header>
-		<pagefind-modal-body>
-			<pagefind-summary></pagefind-summary>
-			<pagefind-results show-images hide-sub-results="true"></pagefind-results>
-		</pagefind-modal-body>
-		<pagefind-modal-footer>
-			<pagefind-keyboard-hints></pagefind-keyboard-hints>
-		</pagefind-modal-footer>
-	</pagefind-modal>
+	{{- if eq site.Params.searchBackend "hugo" -}}
+		{{- with site.SearchClient -}}
+			{{- $client := . -}}
+			{{- if hugo.IsProduction -}}{{- $client = $client | minify | fingerprint -}}{{- end -}}
+			{{- $labels := dict
+				"count" (i18n "search.count" | default "{n} results")
+				"none" (i18n "search.none" | default "No results")
+				"error" (i18n "search.error" | default "Search failed")
+				"navigate" (i18n "search.navigate" | default "navigate")
+				"select" (i18n "search.select" | default "select")
+				"toggle" (i18n "search.toggle" | default "toggle")
+				"close" (i18n "search.close" | default "close")
+			-}}
+			{{- $title := i18n `nav.search` | default `Search` -}}
+			<dialog
+				id="yr-search"
+				closedby="any"
+				aria-labelledby="yr-search-title"
+				data-state="idle"
+				data-search-client="{{ $client.RelPermalink }}"
+				data-labels="{{ $labels | jsonify }}">
+				<h1 id="yr-search-title" class="yr-search-title sr-only">{{ $title }}</h1>
+				<div class="yr-search-header">
+					<search class="yr-search-input-wrapper">
+						<input
+							class="yr-search-input"
+							type="search"
+							autocomplete="off"
+							enterkeyhint="search"
+							autofocus
+							aria-label="{{ $title }}"
+							placeholder="{{ $title }}">
+						<button
+							class="yr-search-clear"
+							type="button"
+							hidden>{{ i18n "search.clear" | default "Clear" }}</button>
+					</search>
+					<button
+						class="yr-search-close"
+						type="button"
+						command="request-close"
+						commandfor="yr-search"
+						aria-label="{{ i18n `search.close` | default `close` }}"></button>
+				</div>
+				<div class="yr-search-body">
+					<p class="yr-search-summary" aria-live="polite"></p>
+					<ul class="yr-search-results"></ul>
+				</div>
+				<div class="yr-search-footer"></div>
+			</dialog>
+		{{- end -}}
+	{{- else -}}
+		<pagefind-modal reset-on-close>
+			<pagefind-modal-header>
+				<pagefind-input></pagefind-input>
+			</pagefind-modal-header>
+			<pagefind-modal-body>
+				<pagefind-summary></pagefind-summary>
+				<pagefind-results show-images hide-sub-results="true"></pagefind-results>
+			</pagefind-modal-body>
+			<pagefind-modal-footer>
+				<pagefind-keyboard-hints></pagefind-keyboard-hints>
+			</pagefind-modal-footer>
+		</pagefind-modal>
+	{{- end -}}
 {{- end -}}

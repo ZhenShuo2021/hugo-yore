@@ -2,6 +2,10 @@
 	{{- if site.Params.searchEnabled -}}
 		<button
 			id="pf-custom-icon-mobile"
+			type="button"
+			{{- if eq site.Params.searchBackend "hugo" }}
+				command="show-modal" commandfor="yr-search"
+			{{- end }}
 			aria-label="{{ i18n `nav.search` | default `Search` }}"
 			title="{{ i18n `nav.search` | default `Search` }}"
 			class="text-foreground hover:text-link-hover -m-2 inline-flex items-center justify-center p-2 transition-colors">

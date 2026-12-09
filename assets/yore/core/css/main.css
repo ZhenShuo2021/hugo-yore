@@ -17,7 +17,11 @@
 
 /* features */
 {{ if site.Params.searchEnabled }}
-  @import "../../components/search/search.css";
+  {{ if eq site.Params.searchBackend "hugo" }}
+    @import "../../components/search/search-hugo.css";
+  {{ else }}
+    @import "../../components/search/search.css";
+  {{ end }}
 {{ end }}
 
 {{ if site.Params.accessibilityEnabled }}

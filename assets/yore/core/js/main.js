@@ -20,7 +20,11 @@ import '../../components/a11y/a11y.js';
 import '../../components/scroll-to-top/scroll-to-top.js';
 {{ end }}
 {{ if site.Params.searchEnabled }}
+{{ if eq site.Params.searchBackend "hugo" }}
+import '../../components/search/search-hugo.js';
+{{ else }}
 import '../../components/search/search.js';
+{{ end }}
 {{ end }}
 {{ if site.Params.externalLinkWarning }}
 import '../../components/external-link-warning/external-link-warning.js';
@@ -70,7 +74,10 @@ swup.hooks.before('content:replace', runRouteCleanups, { priority: 10 });
 swup.hooks.on('content:replace', runRouteHooks);
 
 {{ if site.Params.searchEnabled }}
-swup.hooks.on('visit:start', () => document.querySelector('pagefind-modal')?.close?.());
+swup.hooks.on('visit:start', () => {
+	document.querySelector('pagefind-modal')?.close?.();
+	window.yrSearchClose?.();
+});
 {{ end }}
 
 {{ with site.Params.analytics.gtag }}{{ if and hugo.IsProduction (ne .sendPageView false) }}

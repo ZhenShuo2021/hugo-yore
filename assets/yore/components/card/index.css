@@ -35,6 +35,9 @@ a.yr-card:focus-visible,
 	outline: 3px solid var(--outline);
 	outline-offset: 3px;
 }
+.yr-card > .yr-card__content {
+	align-self: center;
+}
 .yr-card__footer a,
 .yr-card__content a {
 	position: relative;

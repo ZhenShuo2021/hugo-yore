@@ -99,7 +99,7 @@
 {{- if or $desc $meta -}}
 	<div class="yr-card__content">
 		{{- with $desc -}}
-			<p class="prose-links text-muted-foreground">
+			<p class="prose-links text-muted-foreground text-sm">
 				{{- . | markdownify -}}
 			</p>
 		{{- end -}}

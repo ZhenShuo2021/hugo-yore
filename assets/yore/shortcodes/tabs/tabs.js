@@ -61,8 +61,18 @@ document.addEventListener(
 	true,
 );
 
+const POLYFILL_URL = 'https://cdn.jsdelivr.net/npm/@microsoft/focusgroup-polyfill@1.6.0/shadowless/+esm';
+
+let polyfillReady;
+
+function loadPolyfill() {
+	if (Object.hasOwn(HTMLElement.prototype, 'focusGroup')) return null;
+	polyfillReady ??= import(POLYFILL_URL);
+	return polyfillReady;
+}
+
 // Initial state of one container, data-module="tabs"
-function initTabs(container) {
+async function initTabs(container, { signal }) {
 	const defaultTab = container.dataset.defaultTab;
 	const panels = container.querySelectorAll('.tab__panel');
 
@@ -73,6 +83,24 @@ function initTabs(container) {
 		});
 	}
 	activatePanel(container, expectedIndex);
+
+	const mod = await loadPolyfill();
+	if (!mod || signal.aborted) return;
+
+	const owner = container.querySelector('[focusgroup]');
+	mod.polyfill(container);
+
+	// https://github.com/microsoft/polyfills/issues/72
+	signal.addEventListener(
+		'abort',
+		() => {
+			const map = globalThis.__FOCUSGROUP_POLYFILL__?.m;
+			if (!owner || !map) return;
+			map.get(owner)?.disconnect();
+			map.delete(owner);
+		},
+		{ once: true },
+	);
 }
 
 defineModule('tabs', initTabs);

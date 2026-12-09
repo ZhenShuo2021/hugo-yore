@@ -44,6 +44,7 @@ import '../../components/photoswipe/lazy-load-photoswipe.js';
 {{ if site.Params.footnoteTooltip }}
 import '../../components/footnote-tooltip/footnote-tooltip.js';
 {{ end }}
+import '../../components/anchor-target/anchor-target.js';
 import './patch-tabindex.js';
 import '../../components/email/email.js';
 import '../../components/page-actions/page-actions.js';

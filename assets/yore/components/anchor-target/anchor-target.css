@@ -1,0 +1,43 @@
+/* anchor highlight */
+:where(.yr-anchor, h1, h2, h3, h4, h5, h6, sup[id^='fnref'])[data-target] {
+	@media not (prefers-reduced-motion: reduce) {
+		html:not([data-a11y-reduce-motion]) & {
+			animation: anchor-highlight calc(var(--dur-150) * 6) cubic-bezier(0.61, 0.94, 0.05, 0.66) forwards;
+		}
+	}
+	scroll-margin-top: var(--header-height);
+}
+
+@keyframes anchor-highlight {
+	0% {
+		background-color: color-mix(in lab, var(--link-hover) 70%, transparent);
+	}
+	70% {
+		background-color: color-mix(in lab, var(--link-hover) 70%, transparent);
+	}
+	100% {
+		background-color: transparent;
+	}
+}
+
+/* footnotes */
+.footnotes ol {
+	--fn-indent: 1.625em;
+	padding-inline-start: var(--fn-indent);
+}
+.footnotes li {
+	scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+.footnotes li[data-target] {
+	position: relative;
+}
+.footnotes li[data-target]::before {
+	content: '';
+	position: absolute;
+	inset-block: -0.3em;
+	inset-inline-start: calc(-1 * var(--fn-indent) - 0.3em);
+	inset-inline-end: -0.5em;
+	border: 1.5px solid var(--link);
+	border-radius: 4px;
+	pointer-events: none;
+}

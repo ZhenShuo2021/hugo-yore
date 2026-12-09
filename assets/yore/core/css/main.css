@@ -5,6 +5,7 @@
   @import "../tailwind/compiled.css";
 {{ end }}
 
+/* layouts */
 @import "./base.css" layer(yore);
 @import "./tokens.css" layer(yore);
 @import "./utilities.css";
@@ -14,6 +15,7 @@
 @import "../../components/misc/misc.css" layer(yore);
 @import "../../components/toc/toc.css" layer(yore);
 
+/* features */
 {{ if site.Params.searchEnabled }}
   @import "../../components/search/search.css";
 {{ end }}
@@ -39,6 +41,7 @@
 @import "../../shortcodes/mermaid/mermaid.css" layer(yore);
 @import "../../shortcodes/tabs/tabs.css" layer(yore);
 
+@import "../../components/anchor-target/anchor-target.css" layer(yore);
 @import "../../overrides/custom-advanced.css" layer(yore);
 
 {{ if site.Params.imageLightbox | default true }}

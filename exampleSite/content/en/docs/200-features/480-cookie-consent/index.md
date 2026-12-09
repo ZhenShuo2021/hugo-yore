@@ -1,15 +1,22 @@
 ---
 title: "Cookie Consent"
 slug: "cookie-consent"
-description:
+description: "GDPR cookie consent banner with swup.js compatible script gating."
 weight: 480
-date: 2026-03-28T18:00:00+08:00
+date: 2026-11-30T12:00:00+08:00
 tags: ["guide", "scripting", "privacy-compliance"]
 ---
 
 {{< badge
-  text="cookie-consent.js"
-  url="https://github.com/ZhenShuo2021/hugo-yore/blob/main/assets/yore/components/cookies/cookie-consent.js"
+  text="cookie-consent.ts"
+  url="https://github.com/ZhenShuo2021/hugo-yore/blob/main/assets/yore/components/cookies/cookie-consent.ts"
+  variant="muted"
+  appearance="accent"
+  pill=true
+>}}
+{{< badge
+  text="cookie-helper.js"
+  url="https://github.com/ZhenShuo2021/hugo-yore/blob/main/assets/yore/components/cookies/cookie-helper.js"
   variant="muted"
   appearance="accent"
   pill=true
@@ -36,16 +43,15 @@ tags: ["guide", "scripting", "privacy-compliance"]
   pill=true
 >}}
 
-Yore integrates [vanilla-cookieconsent][lib] for GDPR-compliant cookie management. Built-in categories are `necessary`, `functional`, `analytics`, and `advertising`.
+Yore integrates [vanilla-cookieconsent](https://cookieconsent.orestbida.com/) for GDPR-compliant cookie management. Built-in categories are `necessary`, `functional`, `analytics`, and `advertising`.
 
 > [!IMPORTANT]
 > 1. Google Ads related products are [not compatible](https://github.com/orestbida/cookieconsent/issues/562) with vanilla-cookieconsent.
-> 2. Most libraries exclude functional cookies from consent handling and [do not use the consent modal](https://github.com/themesberg/flowbite-react/issues/546#issuecomment-1385626284). Yore follows the same behavior and does not manage them.
-> 3. Provide a cookie settings entry accessible from all pages to meet GDPR requirements.
+> 2. Provide a cookie settings entry accessible from all pages to meet GDPR requirements.
 
 ## Configuration
 
-Set `enable: true` and list the categories you want to expose to visitors.
+Set `enable: true` and list the categories to expose to visitors. The default list is `necessary`, `functional`, and `analytics`.
 
 ```yaml {title="hugo.yaml"}
 params:
@@ -58,59 +64,95 @@ params:
       - advertising
 ```
 
+The order of `categories` is the order of the sections in the preferences modal. The banner text comes from the translation file that matches the language's `locale`, for example `en` or `zh-TW`.
+
 ## Preferences Button
 
-The `cookie-settings` shortcode renders a button that opens the preferences modal.
+The `cookie-settings` shortcode renders a button that opens the preferences modal. The button works on every swapped page.
 
 ```go-html-template
 {{</* cookie-settings */>}}
 {{</* cookie-settings title="Cookie Settings" */>}}
 ```
 
+<!--
 {{< cookie-settings >}}
 {{< cookie-settings title="Cookie Settings" >}}
+-->
 
-## Yore Integration
+## Built-in Behavior
 
-Yore automatically wires cookie consent into `gtag.js`, so no source changes are needed on your end[^gtag].
+Yore wires these features into the consent state.
 
-Other analytics tools that don't require a consent banner, such as Plausible or Umami, are not managed by the cookie consent banner. You are still responsible for disclosure obligations, for example, linking to your privacy policy in the footer and documenting which analytics you use there.
+- `functional`: Cookies starting with `yore-` are cleared on rejection. Repository cards such as `github` cache API responses in localStorage only when `functional` is accepted.
+- `analytics`: Cookies matching `_ga` and `_gid` are cleared on rejection. `gtag.js` loads only after `analytics` is accepted.
 
-[^gtag]: Triggered when `cookieConsent.categories` includes `analytics` and `analytics.gtag` is enabled.
+`gtag.js` is configured with `params.analytics.gtag.id` and loads in production builds only. It is gated when `cookieConsent.categories` includes `analytics`. The `page_view` event for swup navigations is sent only after the script has loaded.
 
-## Examples
+Analytics tools that do not require a consent banner, such as Plausible or Umami, are not managed by the banner. Link to the privacy policy in the footer and document which analytics are used there.
 
-Once your categories are configured, you need to put your scripts under consent management. There are two ways to do this:
+## Managing Scripts
 
-1. Script Management: manage inline scripts.
-2. Event listeners: listen for consent events to run or tear down code programmatically.
+Add `type="text/plain"` and `data-category` to a script to hold it back until the visitor accepts that category. Gated scripts work with swup.js navigation. After every page swap Yore activates the gated scripts that arrived with the page.
 
-These examples are simplified from [How to manage scripts](https://cookieconsent.orestbida.com/advanced/manage-scripts.html).
-
-### Scripts Management
-
-Add `type="text/plain"` and `data-category` to any `<script>` tag to gate its execution behind consent.
-
-Before:
+- A script in `<head>` runs once per session, however many pages the visitor opens.
+- A script in page content runs each time that page is shown.
+- A script waiting for consent runs as soon as the visitor accepts its category, on any page.
+- The `!` prefix of `data-category` is not supported on pages reached by navigation.
 
 ```html {title="layouts/_partials/extend-head.html"}
-<!-- Hotjar, always executed -->
-<script>
-  // ...
+<script
+  type="text/plain" 
+  data-category="analytics" 
+  data-src="https://example.com/tracker.js">
 </script>
 ```
 
-After:
+> [!CAUTION]
+> The default `_headers` Content-Security-Policy has no `unsafe-inline`. An inline gated script is blocked in production once activated. Prefer `data-src` and allow the host with `hugo.Store.Add "script-src" (slice "https://example.com")` in `extend-head.html`.
 
-```html {title="layouts/_partials/extend-head.html", hl_lines=[1]}
-<script type="text/plain" data-category="analytics">
-  // ...
-</script>
+### Consent Helper
+
+Use the `consent` helper when the logic depends on the page or must clean up on navigation. `yore-cookie` is available through the import map. Mark it as external when bundling.
+
+| Method | Description |
+|--------|-------------|
+| `consent.onReady(fn)` | Runs `fn` once a consent decision exists. Runs immediately when consent was already given or when the banner is disabled. |
+| `consent.isGranted(category)` | Returns whether the category is accepted. Defaults to `functional`. |
+
+Run code on every page that needs consent with a route hook. The cleanup function runs before the next page is swapped in.
+
+```go-html-template {title="layouts/_partials/extend-head.html"}
+{{- $opts := dict "format" "esm" "minify" hugo.IsProduction "externals" (slice "yore-main" "yore-cookie") -}}
+{{- with resources.Get "js/embed.js" | js.Build $opts | fingerprint -}}
+  <script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end -}}
 ```
 
-### Execute code on consent
+```js {title="assets/js/embed.js"}
+import { registerRouteHook } from 'yore-main';
+import { consent } from 'yore-cookie';
 
-Use event listeners when you need more control. `cc:onConsent` fires on every page load once consent has been given. `cc:onChange` fires when the user updates their preferences after consent was already expressed.
+registerRouteHook(() => {
+  const target = document.querySelector('[data-embed]');
+  if (!target) return;
+
+  let cancelled = false;
+  consent.onReady(() => {
+    if (cancelled || !consent.isGranted('functional')) return;
+    // render the embed into target
+  });
+  return () => {
+    cancelled = true;
+  };
+});
+```
+
+See [Custom JS](../../320-advanced/120-customization/index.md#example-custom-js) for the swup lifecycle.
+
+### Events
+
+`cc:onConsent` fires on every full page load once consent exists. `cc:onChange` fires when the visitor updates preferences after consent was expressed. Register listeners once at the top level of a module script, never inside a route hook.
 
 ```js
 window.addEventListener('cc:onConsent', () => {
@@ -120,23 +162,23 @@ window.addEventListener('cc:onConsent', () => {
 });
 ```
 
-See [Callbacks and Events](https://cookieconsent.orestbida.com/advanced/callbacks-events.html) for all available events.
+See [Callbacks and Events](https://cookieconsent.orestbida.com/advanced/callbacks-events.html) for all events.
 
 ## Advanced
 
-Category creation falls into three types: a simple category defined in configuration, a category registered with detailed control using Yore's `addCategory` API, or a full JS override for complete control.
+A category is created in one of three ways: a simple category defined in configuration and translation files, a category registered with Yore's `addCategory` helper, or a full override of the config file.
 
-`hugo.yaml` determines which categories are enabled and in what order; the JSON translation files define the display text. Both are required. JS configuration files are optional and intended for advanced use.
+`hugo.yaml` determines which built-in categories are enabled and in what order. The translation JSON defines their display text. The config file is optional.
 
-## Create a Simple Category
+### Create a Simple Category
 
-To create a new category called `foo`, follow these steps:
+To create a category called `foo`:
 
 {{% steps number=true %}}
 
   {{< step >}}
 
-  Append `foo` to the `categories` field in `hugo.yaml`.
+  Append `foo` to `categories` in `hugo.yaml`.
 
   ```yaml {title="hugo.yaml"}
   params:
@@ -153,9 +195,9 @@ To create a new category called `foo`, follow these steps:
 
   {{< step >}}
 
-  [Override][override] the theme's `assets/cookies/translations/[LANG].json` and add a new entry to the `sections` array.
+  [Override][override] the theme's translation file and add an entry to `sections`. Copy the theme's file for the language first, because an override replaces the whole file.
 
-  ```json {title="assets/cookies/translations/[LANG].json"}
+  ```json {title="assets/yore/components/cookies/translations/en.json"}
   {
     // ...
     "preferencesModal": {
@@ -163,7 +205,7 @@ To create a new category called `foo`, follow these steps:
         // new "foo" category
         {
           "title": "Category Foo",
-          "description": "A custom category. Provides a minimal entry point for adding categories beyond the defaults.",
+          "description": "A custom category.",
           "linkedCategory": "foo"
         }
       ]
@@ -176,63 +218,52 @@ To create a new category called `foo`, follow these steps:
 
   {{< step >}}
 
-  Use the category in your JS, for example:
+  Gate code on the category.
 
   ```js
-  if (window.CookieConsent.acceptedCategory('foo')) {
-    // ...
-  }
-  ```
+  import { consent } from 'yore-cookie';
 
-  Or use an inline script:
-
-  ```html
-  <script type="text/plain" data-category="foo">
-    // ...
-  </script>
+  consent.onReady(() => {
+    if (consent.isGranted('foo')) {
+      // ...
+    }
+  });
   ```
 
   {{< /step >}}
 
 {{% /steps %}}
 
-### API
+### addCategory
 
-This API is provided by Yore for advanced control. You still need to set up `hugo.yaml` and `[LANG].json` to create a new category.
+Yore calls the default export of `assets/yore/components/cookies/config.js` before the consent library starts. The function receives an `addCategory` helper that registers a category and, optionally, its preferences modal section.
 
-#### addCategory
-
-vanilla-cookieconsent's `CookieConsent.run()` accepts a single config object. `addCategory` is a helper provided by Yore that registers a category and its corresponding preferences modal section into that config object before `CookieConsent.run()` is called.
-
-| Parameter | Description |
-|-----------|-------------|
-| `name` | Category identifier. |
-| `categoryConfig` | See the [category config reference](https://cookieconsent.orestbida.com/reference/configuration-reference.html#categories) for all available fields (`enabled`, `readOnly`, `autoClear`, `services`). |
-| `section` | Accepts `title` and `description`. See the [section reference](https://cookieconsent.orestbida.com/reference/configuration-reference.html#translation-preferencesmodal-sections). If omitted, the entry must exist in the translation JSON instead. |
-
-**Example: Register a custom category**
-
-```js {title="assets/js/cookies/config.js"}
+```js {title="assets/yore/components/cookies/config.js"}
 export default function ({ addCategory }) {
   addCategory({
-    name: 'analytics',
+    name: 'social_media',
 
     categoryConfig: {
+      enabled: false,
       autoClear: {
-        cookies: [
-          { name: /^_ga/ },  // matches _ga, _ga_XXXXXXX, etc.
-          { name: '_gid' },
-        ],
+        cookies: [{ name: /^__twitter_/ }, { name: /^__linkedin_/ }],
       },
     },
 
     section: {
-      title: 'Analytics Cookies',
-      description: 'Help us understand how visitors interact with the site. All data is anonymous.',
+      title: 'Social Media Cookies',
+      description: 'Embedded posts and share buttons from social networks.',
     },
   });
 }
 ```
 
-[lib]: https://cookieconsent.orestbida.com/
+| Parameter | Description |
+|-----------|-------------|
+| `name` | Category identifier. |
+| `categoryConfig` | See the [category config reference](https://cookieconsent.orestbida.com/reference/configuration-reference.html#categories) for `enabled`, `readOnly`, `autoClear`, and `services`. |
+| `section` | Accepts `title` and `description`. See the [section reference](https://cookieconsent.orestbida.com/reference/configuration-reference.html#translation-preferencesmodal-sections). When given, no `hugo.yaml` or translation entry is needed. The section is appended after the sections from the translation file. |
+
+Omit `section` to keep the text in the translation file. In that case the category must also be listed in `categories` in `hugo.yaml`, otherwise its section is dropped.
+
 [override]: ../../320-advanced/120-customization/index.md#override-templates

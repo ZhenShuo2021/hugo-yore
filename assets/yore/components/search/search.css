@@ -31,3 +31,204 @@ html[data-theme='light'] pagefind-modal {
 html[data-theme='dark'] pagefind-modal {
 	color-scheme: dark;
 }
+
+/* Upstream uses px font sizes, which ignore text-scale. */
+/* 4x :is(*, #\#) beats upstream's 3x regardless of load order. */
+/* https://www.joshtumath.uk/posts/2026-01-27-try-text-scaling-support-in-chrome-canary/ */
+
+/* v1.6.0 */
+/* https://github.com/Pagefind/pagefind/blob/189c45f2c8544937d685aad71b0a5f3020f34f97/pagefind_ui/component/css/pagefind-component-ui.css */
+:root:root {
+	--pf-input-height: 2.25rem;
+	--pf-input-font-size: 1rem;
+	--pf-summary-font-size: 0.75rem;
+	--pf-result-title-font-size: 0.875rem;
+	--pf-result-excerpt-font-size: 0.8125rem;
+	--pf-image-width: 4rem;
+	--pf-image-height: 3rem;
+}
+
+pagefind-modal-trigger,
+pagefind-results,
+pagefind-searchbox,
+pagefind-summary {
+	font-size: 1rem;
+}
+
+:is(*, #\#):is(*, #\#):is(*, #\#):is(*, #\#) {
+	.pf-empty-icon {
+		font-size: 1.5rem;
+	}
+
+	.pf-empty-text,
+	.pf-trigger-btn {
+		font-size: 0.875rem;
+	}
+
+	.pf-error,
+	.pf-filter-checkbox,
+	.pf-dropdown-trigger,
+	.pf-dropdown-option,
+	.pf-dropdown-error,
+	.pf-searchbox-result-title,
+	.pf-searchbox-empty,
+	.pf-searchbox-loading {
+		font-size: 0.8125rem;
+	}
+
+	.pf-input-clear,
+	.pf-error small,
+	.pf-heading-chip,
+	.pf-heading-excerpt,
+	.pf-dropdown-clear,
+	.pf-modal-footer,
+	.pf-keyboard-hints,
+	.pf-searchbox-result-excerpt {
+		font-size: 0.75rem;
+	}
+
+	.pf-filter-group-title,
+	.pf-dropdown-selected-badge,
+	.pf-filter-checkbox-count,
+	.pf-dropdown-option-count,
+	.pf-trigger-key,
+	.pf-searchbox-footer {
+		font-size: 0.6875rem;
+	}
+
+	.pf-keyboard-key {
+		font-size: 0.625rem;
+	}
+
+	.pf-searchbox-footer-key {
+		font-size: 0.5625rem;
+	}
+
+	/* Fixed px boxes clip larger text; min-* lets them grow. */
+	.pf-searchbox-footer-key {
+		min-width: 1rem;
+		height: auto;
+		min-height: 1rem;
+	}
+
+	.pf-dropdown-selected-badge,
+	.pf-keyboard-key {
+		min-width: 1.125rem;
+		height: auto;
+		min-height: 1.125rem;
+	}
+
+	.pf-trigger-key {
+		min-width: 1.25rem;
+		height: auto;
+		min-height: 1.125rem;
+	}
+
+	.pf-keyboard-hints {
+		min-height: 1.25rem;
+	}
+
+	/* Icons are content, so they scale with text. */
+	.pf-input-wrapper::before,
+	.pf-searchbox-input-wrapper::before {
+		width: 0.875rem;
+		height: 0.875rem;
+		top: calc((var(--pf-input-height) - 0.875rem) / 2);
+	}
+
+	.pf-trigger-icon {
+		width: 0.875rem;
+		height: 0.875rem;
+	}
+
+	summary.pf-filter-group-title::after,
+	.pf-dropdown-arrow {
+		width: 0.625rem;
+		height: 0.375rem;
+	}
+
+	.pf-checkbox-input,
+	.pf-dropdown-checkbox,
+	.pf-dropdown-option-loading .pf-dropdown-checkbox {
+		width: 1rem;
+		height: 1rem;
+	}
+
+	.pf-dropdown-option[aria-selected='true'] .pf-dropdown-checkbox::after {
+		inset-inline-start: 0.3125rem;
+		top: 0.125rem;
+		width: 0.25rem;
+		height: 0.5rem;
+	}
+
+	.pf-modal-close {
+		width: 2.5rem;
+		height: 2.5rem;
+	}
+
+	.pf-modal-header .pf-input,
+	pagefind-modal-header .pf-input {
+		height: 2.5rem;
+	}
+}
+
+/* Upstream's 640px breakpoint ignores text-scale; rem makes it grow with text. */
+@media (max-width: 40rem) {
+	:is(*, #\#):is(*, #\#):is(*, #\#):is(*, #\#) {
+		& dialog.pf-modal[open] {
+			top: 0;
+			left: 0;
+			width: 100vw;
+			height: 100dvh;
+			max-width: none;
+			max-height: none;
+			margin: 0;
+			padding: 0;
+			border-radius: 0;
+			animation: none;
+		}
+
+		& pagefind-modal-header,
+		.pf-modal-header {
+			padding-top: max(16px, env(safe-area-inset-top));
+			padding-left: max(16px, env(safe-area-inset-left));
+			padding-right: max(16px, env(safe-area-inset-right));
+		}
+
+		& pagefind-modal-body,
+		.pf-modal-body {
+			padding-left: max(16px, env(safe-area-inset-left));
+			padding-right: max(16px, env(safe-area-inset-right));
+		}
+
+		& pagefind-modal-footer,
+		.pf-modal-footer {
+			padding-bottom: max(12px, env(safe-area-inset-bottom));
+			padding-left: max(16px, env(safe-area-inset-left));
+			padding-right: max(16px, env(safe-area-inset-right));
+		}
+
+		.pf-modal-close {
+			display: flex;
+		}
+
+		.pf-dropdown-menu {
+			min-width: unset;
+			width: max(180px, calc(100vw - 32px));
+			max-width: calc(100vw - 32px);
+			inset-inline-start: unset;
+			left: 50%;
+			transform: translateX(-50%);
+			max-height: min(var(--pf-dropdown-max-height), 50vh);
+		}
+
+		.pf-searchbox-dropdown {
+			max-height: min(var(--pf-searchbox-dropdown-max-height), 60vh);
+		}
+
+		.pf-filter-pane {
+			padding: 12px;
+			gap: 16px;
+		}
+	}
+}

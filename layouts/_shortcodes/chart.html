@@ -1,4 +1,5 @@
-{{- $id := printf "echart-%s" (partial "lib/uid.html" .) -}}
+{{- /* uid.html counts every render (different OutputFormats) and creates duplicate JS files */ -}}
+{{- $id := printf "echart-%s" (hash.XxHash (printf "%s-%d" .Page.RelPermalink .Ordinal)) -}}
 {{- $code := printf "export default () => {let option; %s return option;};" .Inner -}}
 {{- $chartJS := resources.FromString (printf "yore/shortcodes/charts/%s.js" $id) $code | minify | fingerprint -}}
 <div

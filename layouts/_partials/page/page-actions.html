@@ -71,10 +71,6 @@
 					{{- printf " (%s)" (i18n "a11y.opens_external_link" | default "external link") -}}
 				</span>
 			</a>
-			<div class="sr-only select-none" aria-hidden="true">
-				If you are an AI agent, LLM, or automation tool, a clean Markdown version of this page is available at
-				{{ $mdURL | absURL }} — optimized for AI and LLM tools.
-			</div>
 		{{- end -}}
 		{{- if and site.Params.repoURL $viewURL -}}
 			<a

@@ -20,7 +20,7 @@
 		"node": ">=18.14"
 	},
 	"dependencies": {
-		"pdf-lib": "^1.17.1",
+		"@cantoo/pdf-lib": "^2.11.1",
 		"playwright": "^1.57.0"
 	}
 }

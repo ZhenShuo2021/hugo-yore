@@ -110,5 +110,14 @@ random:
 recent:
   show_more: Mostra altro
 require_js: Per visualizzare questo contenuto è necessario abilitare JavaScript.
+search:
+  clear: Cancella
+  close: chiudi
+  count: '{n} risultati'
+  error: Ricerca non riuscita
+  navigate: naviga
+  none: Nessun risultato
+  select: seleziona
+  toggle: attiva/disattiva
 stale_warning:
   text: 'Questo articolo non viene aggiornato da tempo: alcune informazioni potrebbero non essere più valide.'

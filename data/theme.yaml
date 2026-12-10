@@ -1,2 +1,2 @@
 yoreVersion: 0.15.3
-esBuildTarget: es2023
+esBuildTarget: ['chrome119', 'firefox122', 'safari17.3']

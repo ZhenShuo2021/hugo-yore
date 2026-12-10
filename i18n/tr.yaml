@@ -111,5 +111,14 @@ random:
 recent:
   show_more: Daha fazla göster
 require_js: Bunu görüntülemek için JavaScript'in etkinleştirilmesi gerekir.
+search:
+  clear: Temizle
+  close: kapat
+  count: '{n} sonuç'
+  error: Arama başarısız
+  navigate: gezin
+  none: Sonuç yok
+  select: seç
+  toggle: aç/kapat
 stale_warning:
   text: Bu makale bir süredir güncellenmedi, bu nedenle bazı bilgiler güncelliğini yitirmiş olabilir.

@@ -111,5 +111,14 @@ random:
 recent:
   show_more: Показать ещё
 require_js: Для отображения необходимо включить JavaScript.
+search:
+  clear: Очистить
+  close: закрыть
+  count: 'Результатов: {n}'
+  error: Ошибка поиска
+  navigate: навигация
+  none: Ничего не найдено
+  select: выбрать
+  toggle: переключить
 stale_warning:
   text: Эта статья давно не обновлялась, поэтому часть информации может быть устаревшей.

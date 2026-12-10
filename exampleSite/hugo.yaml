@@ -6,6 +6,7 @@
 #    consistent approach. The only place that should use uppercase (en-US, zh-tw)
 #    is the "locale" setting, which is used directly in templates.
 # =============================================================================
+# cspell:ignore cachebusters notwatching subtag
 baseURL: https://yore.zsl0621.cc/
 defaultContentLanguage: en
 
@@ -59,6 +60,8 @@ outputs: # Custom output formats per page type
     - backlinks
     - knowledge-graph
     - markdown
+    - llms
+    - llms-full
   section:
     - HTML
     - RSS
@@ -180,6 +183,13 @@ markup:
 # =============================================================================
 # Theme Parameters
 # =============================================================================
+search: # Hugo built-in search index, requires searchBackend: hugo in params
+  enable: true
+  fragments: true
+  includes:
+    - kind: page
+    - kind: section
+
 params:
   logo: /img/logo.svg # Path to the site logo (assets/img/logo.svg -> /img/logo.svg)
   logoDark: /img/logo-dark.svg # Path to the dark mode logo
@@ -208,6 +218,7 @@ params:
 
   # search
   searchEnabled: true # Enable the site search feature
+  searchBackend: hugo # [pagefind | hugo] hugo uses the built-in search index (Hugo 0.172.0+)
 
   # Homepage
   homepageLayout: custom # Homepage layout style. [card | classic | void]
@@ -343,6 +354,8 @@ languages:
         - backlinks
         - knowledge-graph
         - markdown
+        - llms
+        - llms-full
         - headers
       section:
         - HTML

@@ -111,6 +111,15 @@ random:
 recent:
   show_more: Mostrar más
 require_js: Es necesario activar JavaScript para mostrar esto.
+search:
+  clear: Borrar
+  close: cerrar
+  count: '{n} resultados'
+  error: Error en la búsqueda
+  navigate: navegar
+  none: Sin resultados
+  select: seleccionar
+  toggle: alternar
 stale_warning:
   text:
     Este artículo no se ha actualizado en un tiempo, por lo que parte de la información podría estar

@@ -32,6 +32,24 @@
 	{{- $fullWidth := cond (.Param "fullWidth") "full-width" "" -}}
 	<body
 		class="{{ $fullWidth }} {{ $layout }} bg-background text-foreground transition-[background-color,border-color] duration-(--dur-300)">
+		{{- $md := .OutputFormats.Get "markdown" -}}
+		{{- $llms := site.Home.OutputFormats.Get "llms" -}}
+		{{- if or $md $llms }}
+			<blockquote class="sr-only select-none" aria-hidden="true">
+				{{- with $md }}
+					<p>
+						AI agents: this page is available as Markdown at:
+						{{ .Permalink }}
+					</p>
+				{{- end }}
+				{{- with $llms }}
+					<p>
+						AI agents: the site index is available at:
+						{{ .Permalink }}
+					</p>
+				{{- end }}
+			</blockquote>
+		{{- end }}
 		<a
 			{{ if and (eq .Type `graph`) (site.Home.OutputFormats.Get "knowledge-graph") -}}
 				href="#kg-root"

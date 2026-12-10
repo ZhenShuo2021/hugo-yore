@@ -1,4 +1,5 @@
 import delegateEvent from 'delegate-it';
+import { swup } from 'yore-main';
 import * as CookieConsent from '../../lib/cookieconsent/cookieconsent.esm.js';
 import { enabledCategories as enabledCategoriesParam, hasSwitcher } from '@params';
 import userConfig from './config.js';
@@ -89,6 +90,43 @@ function waitForCSS(link: HTMLLinkElement | null): Promise<void> {
 	});
 }
 
+// vanilla-cookieconsent collects `script[data-category]` once in run(), so scripts that arrive with a swup
+// navigation are activated here. Same approach as swup's scripts plugin and Turbo: recreate the script element.
+// Head scripts are keyed like Turbo's head diff (swup re-adds them on every visit) and run once per session,
+// scripts in swapped content run every time they appear.
+const seenHeadScripts = new Set<string>();
+const scriptKey = (el: HTMLScriptElement): string =>
+	`${el.getAttribute('data-src') ?? ''}\n${el.textContent ?? ''}`;
+
+function isAccepted(el: HTMLScriptElement): boolean {
+	const category = el.getAttribute('data-category') ?? '';
+	if (!category || category.startsWith('!') || !CookieConsent.validConsent()) return false;
+	const service = el.dataset.service;
+	return service ? CookieConsent.acceptedService(service, category) : CookieConsent.acceptedCategory(category);
+}
+
+function activatePending(): void {
+	for (const el of document.querySelectorAll<HTMLScriptElement>('script[data-category]')) {
+		const inHead = document.head.contains(el);
+		if (inHead && seenHeadScripts.has(scriptKey(el))) continue;
+		if (!isAccepted(el)) continue;
+		if (inHead) seenHeadScripts.add(scriptKey(el));
+
+		// Same rules as the library: data-type restores `type`, data-src becomes `src`
+		const next = document.createElement('script');
+		next.textContent = el.textContent;
+		next.async = false; // keep execution order
+		for (const { name, value } of Array.from(el.attributes)) {
+			if (!['type', 'data-type', 'data-category', 'data-src'].includes(name)) next.setAttribute(name, value);
+		}
+		const type = el.getAttribute('data-type');
+		const src = el.getAttribute('data-src');
+		if (type) next.type = type;
+		if (src) next.src = src;
+		el.replaceWith(next);
+	}
+}
+
 syncDarkMode(document.documentElement.getAttribute('data-theme') === 'dark');
 
 if (hasSwitcher) {
@@ -131,5 +169,16 @@ void Promise.all([translationPromise, cssPromise]).then(([json]) => {
 	if (typeof userConfig === 'function') {
 		userConfig({ addCategory });
 	}
+
+	// Scripts present now belong to the library, which activates them itself
+	document.head
+		.querySelectorAll<HTMLScriptElement>('script[data-category]')
+		.forEach((el) => seenHeadScripts.add(scriptKey(el)));
+
+	// The library activates its own scripts first and dispatches these events afterwards
+	window.addEventListener('cc:onConsent', activatePending);
+	window.addEventListener('cc:onChange', activatePending);
+	swup.hooks.on('content:replace', activatePending);
+
 	void CookieConsent.run(config);
 });

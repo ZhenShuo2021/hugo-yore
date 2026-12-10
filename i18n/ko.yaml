@@ -110,5 +110,14 @@ random:
 recent:
   show_more: 더 보기
 require_js: 표시하려면 JavaScript를 활성화해야 합니다.
+search:
+  clear: 지우기
+  close: 닫기
+  count: 결과 {n}개
+  error: 검색 실패
+  navigate: 이동
+  none: 결과 없음
+  select: 선택
+  toggle: 열기/닫기
 stale_warning:
   text: 이 글은 한동안 업데이트되지 않아 일부 정보가 최신이 아닐 수 있습니다.

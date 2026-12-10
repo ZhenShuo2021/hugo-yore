@@ -110,5 +110,14 @@ random:
 recent:
   show_more: แสดงเพิ่มเติม
 require_js: ต้องเปิดใช้งาน JavaScript จึงจะแสดงเนื้อหานี้ได้
+search:
+  clear: ล้าง
+  close: ปิด
+  count: '{n} ผลลัพธ์'
+  error: การค้นหาล้มเหลว
+  navigate: เลื่อน
+  none: ไม่พบผลลัพธ์
+  select: เลือก
+  toggle: เปิด/ปิด
 stale_warning:
   text: บทความนี้ไม่ได้รับการอัปเดตมาระยะหนึ่งแล้ว ข้อมูลบางส่วนอาจล้าสมัย

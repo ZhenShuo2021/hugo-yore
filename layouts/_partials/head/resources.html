@@ -20,7 +20,7 @@
 {{- define "_partials/inline/main-css" -}}
 	{{- $buildOpts := dict
 		"minify" (hugo.IsProduction)
-		"target" (slice "chrome121" "firefox122" "safari17.3")
+		"target" hugo.Data.theme.esBuildTarget
 	-}}
 	{{- with resources.Get "yore/core/css/main.css" | resources.ExecuteAsTemplate "css/main-bundle.css" . -}}
 		{{- with . | css.Build $buildOpts -}}

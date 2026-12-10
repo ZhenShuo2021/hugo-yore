@@ -111,5 +111,14 @@ random:
 recent:
   show_more: Arată mai mult
 require_js: Trebuie să activați JavaScript pentru a afișa acest conținut.
+search:
+  clear: Șterge
+  close: închide
+  count: '{n} rezultate'
+  error: Căutarea a eșuat
+  navigate: navighează
+  none: Niciun rezultat
+  select: selectează
+  toggle: comută
 stale_warning:
   text: Acest articol nu a mai fost actualizat de ceva vreme, așa că unele informații ar putea fi depășite.

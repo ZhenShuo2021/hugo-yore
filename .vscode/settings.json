@@ -16,6 +16,7 @@
 	},
 	"files.associations": {
 		"**/layouts/**/*.json": "html",
+		"**/layouts/**/**llms**": "html",
 		"**/assets/**/*.json.tmpl": "html",
 	},
 	"rumdl.linkCompletions.contentRoots": [

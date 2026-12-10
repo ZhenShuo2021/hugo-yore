@@ -107,6 +107,18 @@ html[data-theme='light'] {
 	--title-bg: oklch(95.514% 0.00011 271.152);
 	--backdrop: color-mix(in oklab, var(--color-neutral-950) 82%, transparent);
 	--outline: #005fcc;
+
+	--pele-bg: #fffcf0;
+	--pele-fg: #100f0f;
+	--pele-muted: #4f4e4a;
+	--pele-line: #100f0f;
+	--pele-surface: #fff4dd;
+	--pele-surface-alt: #fff5ad;
+	--pele-border: #6f6e69;
+
+	--table-border-strong: #2c2c2a;
+	--table-border-row: #e8e7e2;
+	--table-hover-bg: #f3f3f3;
 }
 
 html[data-theme='dark'] {
@@ -114,6 +126,32 @@ html[data-theme='dark'] {
 	--title-bg: oklch(0.32 0.001 271);
 	--backdrop: color-mix(in oklab, var(--color-neutral-950) 82%, transparent);
 	--outline: #99c8ff;
+
+	--pele-bg: #100f0f;
+	--pele-fg: #f2f0e5;
+	--pele-muted: #b7b5ac;
+	--pele-line: #cecdc3;
+	--pele-surface: #282726;
+	--pele-surface-alt: #403e3c;
+	--pele-border: #878580;
+
+	--table-border-strong: #e8e7e2;
+	--table-border-row: #35342f;
+	--table-hover-bg: #2a2a29;
+}
+
+:root {
+	--header-height: 3.75rem;
+	--yore-site-padding-x: 1rem;
+	--font-serif:
+		ui-sans-serif, 'Times New Roman', Times, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+		'Noto Color Emoji', system-ui;
+}
+/* --breakpoint-xs */
+@media (max-width: 19.5rem) {
+	:root {
+		--yore-site-padding-x: 0.5rem;
+	}
 }
 
 :root {

@@ -109,5 +109,14 @@ random:
 recent:
   show_more: もっと見る
 require_js: 表示するには JavaScript を有効にしてください。
+search:
+  clear: クリア
+  close: 閉じる
+  count: '{n} 件の結果'
+  error: 検索に失敗しました
+  navigate: 移動
+  none: 結果なし
+  select: 選択
+  toggle: 開閉
 stale_warning:
   text: この記事はしばらく更新されていないため、一部の情報が古くなっている可能性があります。

@@ -6,18 +6,6 @@
 		data-module="docs-nav"
 		class="docs-sidebar-container"
 		data-docs-root="{{ (printf "%v" .FirstSection.Path) | xxhash | first 6 }}">
-		{{- if site.Params.docsSidebarHidable -}}
-			<button
-				type="button"
-				class="yr-docs-sidebar-hide-button"
-				aria-controls="docs-nav-body"
-				aria-label="{{ i18n `docs.hide_sidebar` | default `Hide sidebar` }}"
-				title="{{ i18n `docs.hide_sidebar` | default `Hide sidebar` }}"
-				data-label-hide="{{ i18n `docs.hide_sidebar` | default `Hide sidebar` }}"
-				data-label-show="{{ i18n `docs.show_sidebar` | default `Show sidebar` }}">
-				{{- partialCached "components/icon.html" "sidebar-expand" -}}
-			</button>
-		{{- end }}
 		<div class="yr-docs-sidebar-panel">
 			{{- if eq site.Params.headerLayout "hideOnScroll" -}}
 				<div
@@ -62,7 +50,9 @@
 						<a
 							href="{{ site.Home.RelPermalink }}"
 							tabindex="-1"
-							class="text-foreground notranslate min-w-0 shrink truncate text-xl font-medium"
+							class="notranslate text-foreground {{ if site.Params.Logo -}}
+								max-xs:hidden
+							{{- end }} min-w-0 shrink truncate text-xl font-medium"
 							translate="no">
 							{{- or site.Params.headerTitle site.Title | safeHTML -}}
 						</a>
@@ -94,6 +84,18 @@
 				</div>
 			</div>
 		</div>
+		{{- if site.Params.docsSidebarHidable -}}
+			<button
+				type="button"
+				class="yr-docs-sidebar-hide-button"
+				aria-controls="docs-nav-body"
+				aria-label="{{ i18n `docs.hide_sidebar` | default `Hide sidebar` }}"
+				title="{{ i18n `docs.hide_sidebar` | default `Hide sidebar` }}"
+				data-label-hide="{{ i18n `docs.hide_sidebar` | default `Hide sidebar` }}"
+				data-label-show="{{ i18n `docs.show_sidebar` | default `Show sidebar` }}">
+				{{- partialCached "components/icon.html" "sidebar-expand" -}}
+			</button>
+		{{- end }}
 	</aside>
 {{- end -}}
 

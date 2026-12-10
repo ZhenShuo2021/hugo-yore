@@ -9,7 +9,7 @@ build:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `link` | `boolean` | URL link to any internal or external page. |
+| `link` | `string` | URL link to any internal or external page. |
 | `breadcrumb` | `boolean` | Show breadcrumb navigation above the page title. |
 | `pageHeroStyle` | `string` | Render a hero section above the page. Set to `disable` to turn it off for a specific page. |
 | `pageTOCStyle` | `string` | Where the table of contents is rendered. Accepts `top`, `sidebar`, or `disable`. On docs pages, `top` is treated the same as `sidebar`. |
@@ -23,6 +23,6 @@ build:
 | `pageShowBacklinks` | `boolean` | Show a list of pages that link back to this one. |
 | `staleContentWarning` | `boolean` | Show a warning when an article has not been updated in staleDays. |
 | `staleDays` | `int` | Number of days before an article is considered stale. |
-| `pageNoList` | `boolean` | Exclude this page from search indexing and from list views. |
+| `pageNoList` | `boolean` | Exclude this page from search indexing, list views, and `llms.txt`. |
 
 <!-- Avoid adding empty tr from .RenderShortcode error -->

@@ -195,7 +195,7 @@
 					<div class="author-banner__body">
 						<h1 class="author-banner__name">{{ .Title }}</h1>
 
-						{{- with .Params.description -}}
+						{{- with .Description -}}
 							<p class="author-banner__bio">{{ . | markdownify }}</p>
 						{{- end -}}
 

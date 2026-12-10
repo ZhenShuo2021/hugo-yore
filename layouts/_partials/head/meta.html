@@ -1,5 +1,6 @@
 {{- /* Metadata */ -}}
-{{- with (.Params.Description | default .Params.Summary) | default site.Params.description -}}
+<meta name="text-scale" content="scale">
+{{- with (.Description | default .Params.Summary) | default site.Params.description -}}
 	<meta name="description" content="{{ . }}">
 {{- end -}}
 {{- with or .Params.metaRobots site.Params.metaRobots -}}
@@ -17,6 +18,11 @@
 		<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .RelPermalink (site.Title | emojify) |
 		safeHTML
 	-}}
+{{- end -}}
+
+{{- /* llms.txt v2: describedby points to the llms.txt covering this page */ -}}
+{{- with site.Home.OutputFormats.Get "llms" -}}
+	<link rel="describedby" type="text/plain" href="{{ .RelPermalink }}">
 {{- end -}}
 
 {{- /* Me */ -}}

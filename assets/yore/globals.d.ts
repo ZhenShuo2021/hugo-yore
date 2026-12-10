@@ -53,6 +53,12 @@ declare module 'yore-cookie' {
 	};
 }
 
+declare module 'yore-main' {
+	export const swup: {
+		hooks: { on(name: string, handler: (...args: unknown[]) => unknown): unknown };
+	};
+}
+
 interface Window {
 	gtag?: (...args: unknown[]) => void;
 	swup?: unknown;

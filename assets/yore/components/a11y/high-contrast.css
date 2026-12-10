@@ -46,6 +46,24 @@ html[data-a11y-high-contrast][data-theme] {
 		background-color: #ff0 !important;
 		color: #000 !important;
 	}
+	a:not(.yr-link-stretch):focus-visible,
+	button:focus-visible {
+		background-color: #ff0 !important;
+		color: #000 !important;
+	}
+	a:not(.yr-link-stretch):focus-visible *,
+	a:not(.yr-link-stretch):focus-visible::before,
+	a:not(.yr-link-stretch):focus-visible::after,
+	a:not(.yr-link-stretch):focus-visible *::before,
+	a:not(.yr-link-stretch):focus-visible *::after,
+	button:focus-visible *,
+	button:focus-visible::before,
+	button:focus-visible::after,
+	button:focus-visible *::before,
+	button:focus-visible *::after {
+		color: inherit !important;
+		background-color: transparent !important;
+	}
 	:focus-visible {
 		outline: 3px solid #ff0 !important;
 		outline-offset: 2px;
@@ -310,7 +328,7 @@ html[data-a11y-high-contrast] .mermaid svg circle,
 html[data-a11y-high-contrast] .mermaid svg ellipse {
 	fill: #000;
 }
-.page-hero--background {
+html[data-a11y-high-contrast] .page-hero--background {
 	display: none;
 }
 

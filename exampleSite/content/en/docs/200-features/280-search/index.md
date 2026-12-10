@@ -1,15 +1,16 @@
 ---
 title: "Search"
 slug: "search"
-description: "Configure the site-wide search functionality powered by Pagefind."
+description: "Add site-wide search with Pagefind or Hugo's built-in index."
 weight: 280
+lastmod: 2026-12-09T09:00:00+08:00
 date: 2026-01-22T16:30:00+08:00
 tags: ["guide", "search"]
 ---
 
 {{< badge
-  text="search.css"
-  url="https://github.com/ZhenShuo2021/hugo-yore/blob/main/assets/yore/components/search/search.css"
+  text="search"
+  url="https://github.com/ZhenShuo2021/hugo-yore/blob/main/assets/yore/components/search/"
   variant="muted"
   appearance="accent"
   pill=true
@@ -22,26 +23,31 @@ tags: ["guide", "search"]
   pill=true
 >}}
 
-Built-in search is powered by [Pagefind](https://pagefind.app/), a static search library that serves results entirely in the browser with no external service needed.
+Your search runs entirely in the browser with no server required, supporting both [Pagefind](https://pagefind.app/) and [Hugo engines](https://gohugo.io/configuration/search/).
 
-Enabling search requires two steps: setting a config flag so Yore renders the search UI, and running Pagefind after every build to generate the search index. Both are required because the UI will not work without the index.
+## Choosing a backend
 
-## Step 1: Enable the search UI
+Choose your search implementation based on your stability and indexing needs:
+
+- Hugo Built-in Search: Zero extra build steps, but requires Hugo 0.172.0+ and is currently experimental. Only indexes Markdown contents (see [fields](https://gohugo.io/configuration/search/#fields)).
+- Pagefind: Recommended for production stability and indexing non-Markdown content (e.g., generated HTML).
+
+### Pagefind
+
+Enable the search UI.
 
 ```yaml {title="hugo.yaml"}
 params:
   searchEnabled: true
 ```
 
-## Step 2: Generate the search index
+Install [Node.js](https://nodejs.org/en/download), then add Pagefind.
 
-Pagefind reads the HTML files Hugo produces and builds a search index from them. Install [Node.js](https://nodejs.org/en/download), then add Pagefind to your development dependencies:
-
-```bash
+```sh
 npm install -D pagefind
 ```
 
-Add the following scripts to `package.json`.
+Add the scripts and run `npm run build`. Pagefind must run after Hugo.
 
 ```json {title="package.json"}
 {
@@ -53,11 +59,37 @@ Add the following scripts to `package.json`.
 }
 ```
 
-Finally, run `npm run pagefind` *after* the site is built.
-
 > [!IMPORTANT]
-> Include the indexing step in your deployment script (GitHub workflow, Cloudflare build script, etc.), otherwise search will not appear on the deployed site.
+> Add the indexing step to the deployment script too. Without it, search does not appear on the deployed site.
 
-## Exclude a page from search
+### Hugo built-in search
 
-Set `pageNoList: true` in a page's front matter to exclude it from search results and list pages.
+Enable the index and select the backend. No other step is needed.
+
+```yaml {title="hugo.yaml"}
+search:
+  enable: true
+  fragments: true
+
+params:
+  searchEnabled: true
+  searchBackend: hugo
+```
+
+`fragments: true` makes results jump to the matching heading.
+
+## Excluding pages
+
+Pagefind reads `pageNoList` from front matter.
+
+```yaml {title="content/docs/draft/index.md"}
+pageNoList: true
+```
+
+Hugo cannot filter by front matter. Exclude by path in the site config instead.
+
+```yaml {title="hugo.yaml"}
+search:
+  excludes:
+    - path: "{/docs/draft,/docs/draft/**}"
+```

@@ -1,44 +1,50 @@
 #!/usr/bin/env node
-// Usage: hugo-yore-pdf --site <site dir> --start <docs start path> --out <output file> [--base <live site URL>]
+// Usage: hugo-yore-pdf --site <site dir> --start <docs start path> [--start <another start path> ...] --out <output file> [--base <live site URL>] [--title <title>] [--author <author>] [--icc <sRGB profile>] [--pdfa] [--optimize]
+// --start can be repeated: each start page's sidebar is read in the order given and all of them are merged into one PDF.
+// With --pdfa the output declares PDF/A-2b through @cantoo/pdf-lib's convertToPDFA() (file ID, sRGB output intent, XMP). The declaration is not validated here, so check the result with veraPDF. Without --pdfa none of it is applied.
+// --optimize (linearization, object streams, recompression) needs the `qpdf` binary on PATH and is skipped with a warning when it is missing.
+
+// cSpell:ignore linearization cantoo qpdf pdfa hrefs dests annot annots Flate
+import { execFile } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { createReadStream, existsSync, statSync } from 'node:fs';
-import { writeFile } from 'node:fs/promises';
+import { readFile, rename, rm, writeFile } from 'node:fs/promises';
 import http from 'node:http';
 import { availableParallelism } from 'node:os';
 import path from 'node:path';
-import { parseArgs } from 'node:util';
-import {
-	PDFArray,
-	PDFDict,
-	PDFDocument,
-	PDFHexString,
-	PDFName,
-	PDFNumber,
-	PDFString,
-	StandardFonts,
-} from 'pdf-lib';
+import { parseArgs, promisify } from 'node:util';
+import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFString } from '@cantoo/pdf-lib';
 import { chromium } from 'playwright';
 
 const startTime = performance.now();
+const run = promisify(execFile);
 
 const { values } = parseArgs({
 	options: {
 		site: { type: 'string' },
-		start: { type: 'string' },
+		start: { type: 'string', multiple: true },
 		out: { type: 'string' },
 		base: { type: 'string' },
+		title: { type: 'string' },
+		author: { type: 'string' },
+		icc: { type: 'string' },
+		pdfa: { type: 'boolean' },
+		optimize: { type: 'boolean' },
 	},
 });
-const { site, start: startArg, out, base } = values;
-if (!site || !startArg || !out) {
+const { site, start: startArgs, out, base } = values;
+if (!site || !startArgs?.length || !out) {
 	console.error(
-		'Missing arguments. Usage: hugo-yore-pdf --site <site dir> --start <docs start path> --out <output file> [--base <live site URL>]',
+		'Missing arguments. Usage: hugo-yore-pdf --site <site dir> --start <docs start path> [--start <another start path> ...] --out <output file> [--base <live site URL>] [--title <title>] [--author <author>] [--icc <sRGB profile>] [--pdfa] [--optimize]',
 	);
 	process.exit(1);
 }
 const root = path.resolve(site);
 // Normalize slashes so `docs`, `/docs` and `/docs/` all mean the same start path
-const trimmedStart = startArg.replace(/^\/+|\/+$/g, '');
-const start = trimmedStart ? `/${trimmedStart}/` : '/';
+const startPaths = startArgs.map((arg) => {
+	const trimmed = arg.replace(/^\/+|\/+$/g, '');
+	return trimmed ? `/${trimmed}/` : '/';
+});
 
 // ES modules and CSS require a correct Content-Type or the browser refuses to load them (this is how MathJax broke)
 const mime = {
@@ -65,11 +71,31 @@ const origin = `http://localhost:${server.address().port}`;
 const browser = await chromium.launch();
 const page = await browser.newPage();
 
-// Sidebar DOM order is the document order, so no need to recompute the sort
-await page.goto(origin + start);
-const hrefs = await page.$$eval('#docs-nav-body a[href]', (as) => as.map((a) => a.pathname));
-const lang = await page.evaluate(() => document.documentElement.lang);
-const urls = [...new Set([start, ...hrefs])].filter((u) => u.startsWith(start));
+// Read each start page's sidebar in the order given. Sidebar DOM order is the document order, so no need to recompute the sort
+// A page that appears twice is kept once, at its first position. Depth is counted from the start page it came from
+const entries = new Map();
+let lang = '';
+let docTitle;
+let docAuthor;
+for (const [i, start] of startPaths.entries()) {
+	await page.goto(origin + start);
+	const hrefs = await page.$$eval('#docs-nav-body a[href]', (as) => as.map((a) => a.pathname));
+	if (!hrefs.length) {
+		console.error(`No sidebar links found at ${start}. Check the --start path.`);
+		process.exit(1);
+	}
+	// Document metadata comes from the first start page unless overridden on the command line
+	if (i === 0) {
+		lang = await page.evaluate(() => document.documentElement.lang);
+		docTitle = values.title ?? (await page.title());
+		docAuthor = values.author ?? (await page.$eval('meta[name="author"]', (m) => m.content).catch(() => ''));
+	}
+	for (const url of [start, ...hrefs]) {
+		if (!url.startsWith(start) || entries.has(url)) continue;
+		entries.set(url, { url, depth: url.split('/').length - start.split('/').length });
+	}
+}
+const urls = [...entries.keys()];
 
 const parts = new Array(urls.length);
 let next = 0;
@@ -99,7 +125,7 @@ const workers = Array.from(
 				title,
 				pdf,
 				names: readDests(pdf),
-				depth: url.split('/').length - start.split('/').length,
+				depth: entries.get(url).depth,
 			};
 			console.log(url);
 		}
@@ -108,20 +134,20 @@ const workers = Array.from(
 );
 await Promise.all(workers);
 
-// Chromium emits in-page anchors (footnotes etc.) as named destinations and the name table is lost on merge, so convert them to page numbers and coordinates first
+// Chromium emits in-page anchors (footnotes etc.) as named destinations and the name table is lost on merge, so convert them to page numbers first
 function readDests(doc) {
 	const names = new Map();
 	const dests = doc.catalog.lookupMaybe(PDFName.of('Dests'), PDFDict);
-	const num = (x) => (x instanceof PDFNumber ? x.asNumber() : null);
 	for (const [key] of dests?.entries() ?? []) {
 		const arr = dests.lookup(key);
 		if (!(arr instanceof PDFArray)) continue;
 		const page = doc.getPages().findIndex((p) => p.ref === arr.get(0));
-		if (page >= 0) names.set(key.decodeText(), { page, left: num(arr.lookup(2)), top: num(arr.lookup(3)) });
+		if (page >= 0) names.set(key.decodeText(), { page });
 	}
 	return names;
 }
 
+const tocTitle = lang.startsWith('zh') ? '目錄' : 'Contents';
 const escape = (s) => s.replace(/[&<>]/g, (c) => `&#${c.charCodeAt(0)};`);
 async function renderToc(firstPage) {
 	let n = firstPage;
@@ -139,57 +165,140 @@ async function renderToc(firstPage) {
 		li.chapter { margin-top: 10pt; font-weight: bold; }
 		a { display: flex; align-items: baseline; color: inherit; text-decoration: none; }
 		.dots { flex: 1; margin: 0 0.4em; border-bottom: 1px dotted #000; }
-	</style><h1>${lang.startsWith('zh') ? '目錄' : 'Contents'}</h1><ul>${rows.join('')}</ul>`);
+	</style><h1>${tocTitle}</h1><ul>${rows.join('')}</ul>`);
 	return PDFDocument.load(await page.pdf({ preferCSSPageSize: true }));
 }
 
 const toc = await renderToc(1);
 const tocPages = toc.getPageCount();
 
-const merged = await PDFDocument.create();
+// Disable pdf-lib's automatic Producer/dates so the metadata below is the only source
+const merged = await PDFDocument.create({ updateMetadata: false });
 for (const doc of [toc, ...parts.map((p) => p.pdf)]) {
 	for (const p of await merged.copyPages(doc, doc.getPageIndices())) merged.addPage(p);
 }
 
-const font = await merged.embedFont(StandardFonts.TimesRoman);
+// Document properties: viewers show the title in the window bar and search tools index it
+// SOURCE_DATE_EPOCH makes builds reproducible when set
+const now = process.env.SOURCE_DATE_EPOCH ? new Date(Number(process.env.SOURCE_DATE_EPOCH) * 1000) : new Date();
+merged.setTitle(docTitle);
+if (docAuthor) merged.setAuthor(docAuthor);
+merged.setCreator('hugo-yore-pdf');
+merged.setProducer('hugo-yore-pdf (Chromium + pdf-lib)');
+merged.setCreationDate(now);
+merged.setModificationDate(now);
+// The document language lets screen readers and text-to-speech pick the right voice
+if (lang) merged.setLanguage(lang);
+
+// Opening behavior: show the bookmark panel and put the title (not the file name) in the window bar
+merged.catalog.set(PDFName.of('PageMode'), PDFName.of('UseOutlines'));
+merged.catalog.getOrCreateViewerPreferences().setDisplayDocTitle(true);
+// Open on the first page at fit-width zoom, so every reader starts from the same view
+merged.catalog.set(PDFName.of('OpenAction'), merged.context.obj([merged.getPages()[0].ref, 'FitH', null]));
+
+// Page numbers are rendered by Chromium and stamped on as form XObjects. That embeds the font (PDF/A requires it) without a font file or extra dependency
+const bodyCount = merged.getPageCount() - tocPages;
+const boxW = 40;
+const boxH = 14;
+// Distance from the top of the box to the text baseline, so the number sits 47pt below the top edge of the page
+const baseline = 10.4;
+await page.setContent(`<style>
+	@page { size: ${boxW}pt ${boxH}pt; margin: 0; }
+	body { margin: 0; font: 10pt/${boxH}pt 'Times New Roman', Times, serif; color: #000; text-align: center; }
+	div { width: ${boxW}pt; height: ${boxH}pt; overflow: hidden; }
+	div:not(:last-child) { break-after: page; }
+</style>${Array.from({ length: bodyCount }, (_, i) => `<div>${i + 1}</div>`).join('')}`);
+const numbers = await PDFDocument.load(await page.pdf({ preferCSSPageSize: true }));
+if (numbers.getPageCount() < bodyCount)
+	throw new Error(`Page number overlay has ${numbers.getPageCount()} pages, expected ${bodyCount}`);
+const stamps = await merged.embedPdf(
+	numbers,
+	Array.from({ length: bodyCount }, (_, i) => i),
+);
 merged
 	.getPages()
 	.slice(tocPages)
 	.forEach((p, i) => {
-		const text = String(i + 1);
-		p.drawText(text, {
-			x: (p.getWidth() - font.widthOfTextAtSize(text, 10)) / 2,
-			y: p.getHeight() - 47,
-			size: 10,
-			font,
-		});
+		p.drawPage(stamps[i], { x: (p.getWidth() - boxW) / 2, y: p.getHeight() - (47 - baseline) - boxH });
 	});
-// pdf-lib has no bookmark API, so /Outlines is written by hand. Titles use hex strings to store CJK text
+
 const { context } = merged;
+
+// convertToPDFA() adds the file ID, sRGB output intent and XMP (kept in sync with the Info dictionary on save). It would pick a random ID, so set a deterministic one first to keep builds reproducible
+if (values.pdfa) {
+	const fileId = createHash('md5')
+		.update(`${docTitle}|${now.toISOString()}|${merged.getPageCount()}`)
+		.digest('hex')
+		.toUpperCase();
+	context.trailerInfo.ID = context.obj([PDFHexString.of(fileId), PDFHexString.of(fileId)]);
+	merged.convertToPDFA({
+		conformance: '2B',
+		...(values.icc && { iccProfile: new Uint8Array(await readFile(values.icc)) }),
+	});
+}
+
+// Page labels make the viewer's page box match the printed numbers: the TOC shows i, ii, iii and the body restarts at 1
+merged.catalog.set(
+	PDFName.of('PageLabels'),
+	context.obj({ Nums: [0, { S: 'r' }, tocPages, { S: 'D', St: 1 }] }),
+);
+
+// pdf-lib has no bookmark API, so /Outlines is written by hand. Titles use hex strings to store CJK text
 const pages = merged.getPages();
+const nodes = [{ title: tocTitle, depth: 0, page: 0 }];
 let pageIdx = tocPages;
-const items = parts.map((part) => {
-	const ref = context.nextRef();
-	const dest = [pages[pageIdx].ref, PDFName.of('Fit')];
+for (const part of parts) {
+	nodes.push({ title: part.title, depth: part.depth, page: pageIdx });
 	pageIdx += part.pdf.getPageCount();
-	return { ref, title: part.title, dest };
-});
+}
+
+// Nest bookmarks by URL depth so the panel mirrors the docs hierarchy. The stack finds the nearest shallower ancestor even if a level is skipped
+const roots = [];
+const stack = [];
+for (const node of nodes) {
+	node.children = [];
+	node.ref = context.nextRef();
+	// Top level stays expanded and deeper levels start collapsed
+	node.open = node.depth < 1;
+	while (stack.length && stack.at(-1).depth >= node.depth) stack.pop();
+	(stack.length ? stack.at(-1).children : roots).push(node);
+	stack.push(node);
+}
+
+// /Count is the number of descendants visible right now. A negative value marks a collapsed node
+const visibleCount = (node) =>
+	node.children.reduce((sum, child) => sum + 1 + (child.open ? visibleCount(child) : 0), 0);
+
 const outlinesRef = context.nextRef();
-items.forEach(({ ref, title, dest }, i) => {
-	context.assign(
-		ref,
-		context.obj({
-			Title: PDFHexString.fromText(title),
-			Parent: outlinesRef,
-			...(i > 0 && { Prev: items[i - 1].ref }),
-			...(i < items.length - 1 && { Next: items[i + 1].ref }),
-			Dest: dest,
-		}),
-	);
-});
+function writeOutline(list, parentRef) {
+	list.forEach((node, i) => {
+		context.assign(
+			node.ref,
+			context.obj({
+				Title: PDFHexString.fromText(node.title),
+				Parent: parentRef,
+				...(i > 0 && { Prev: list[i - 1].ref }),
+				...(i < list.length - 1 && { Next: list[i + 1].ref }),
+				...(node.children.length && {
+					First: node.children[0].ref,
+					Last: node.children.at(-1).ref,
+					Count: (node.open ? 1 : -1) * visibleCount(node),
+				}),
+				Dest: [pages[node.page].ref, PDFName.of('Fit')],
+			}),
+		);
+		writeOutline(node.children, node.ref);
+	});
+}
+writeOutline(roots, outlinesRef);
 context.assign(
 	outlinesRef,
-	context.obj({ Type: 'Outlines', First: items[0].ref, Last: items.at(-1).ref, Count: items.length }),
+	context.obj({
+		Type: 'Outlines',
+		First: roots[0].ref,
+		Last: roots.at(-1).ref,
+		Count: visibleCount({ children: roots }),
+	}),
 );
 merged.catalog.set(PDFName.of('Outlines'), outlinesRef);
 
@@ -201,10 +310,11 @@ for (const part of parts) {
 	starts.push(offset);
 	offset += part.pdf.getPageCount();
 }
-const goto = (page, left = null, top = null) =>
-	context.obj(
-		left === null && top === null ? [pdfPages[page].ref, 'Fit'] : [pdfPages[page].ref, 'XYZ', left, top, null],
-	);
+// XYZ with an explicit top edge lands at the same spot in every viewer, while /Fit leaves the scroll position up to the viewer
+const goto = (page) => {
+	const { x, y, height } = pdfPages[page].getMediaBox();
+	return context.obj([pdfPages[page].ref, 'XYZ', x, y + height, null]);
+};
 
 pdfPages.forEach((page, i) => {
 	const annots = page.node.Annots();
@@ -214,7 +324,7 @@ pdfPages.forEach((page, i) => {
 		const name = annot.get(PDFName.of('Dest'));
 		if (name instanceof PDFName) {
 			const dest = parts[k]?.names.get(name.decodeText());
-			if (dest) annot.set(PDFName.of('Dest'), goto(starts[k] + dest.page, dest.left, dest.top));
+			if (dest) annot.set(PDFName.of('Dest'), goto(starts[k] + dest.page));
 			else annot.delete(PDFName.of('Dest'));
 			continue;
 		}
@@ -228,10 +338,7 @@ pdfPages.forEach((page, i) => {
 		annot.delete(PDFName.of('A'));
 		if (target >= 0) {
 			const dest = parts[target].names.get(decodeURIComponent(hash.slice(1)));
-			annot.set(
-				PDFName.of('Dest'),
-				dest ? goto(starts[target] + dest.page, dest.left, dest.top) : goto(starts[target]),
-			);
+			annot.set(PDFName.of('Dest'), dest ? goto(starts[target] + dest.page) : goto(starts[target]));
 		} else if (base) {
 			// Pages outside the docs are not in the PDF, so point them back to the live URL
 			annot.set(
@@ -243,6 +350,37 @@ pdfPages.forEach((page, i) => {
 });
 
 await writeFile(out, await merged.save());
+
+// Linearization (fast web view), object streams and stronger Flate recompression. pdf-lib can do none of these, so qpdf rewrites the file
+async function optimize(file) {
+	const tmp = `${file}.opt`;
+	try {
+		// --newline-before-endstream keeps an EOL before every endstream, which PDF/A-2 (ISO 19005-2, 6.1.7.1) requires and qpdf omits by default.
+		// Exit code 3 means "finished with warnings" and the output is still written
+		await run('qpdf', [
+			'--linearize',
+			'--object-streams=generate',
+			'--compress-streams=y',
+			'--recompress-flate',
+			'--compression-level=9',
+			'--newline-before-endstream',
+			file,
+			tmp,
+		]).catch((e) => {
+			if (e.code !== 3) throw e;
+		});
+		await run('qpdf', ['--check-linearization', tmp]);
+		await rename(tmp, file);
+	} catch (e) {
+		await rm(tmp, { force: true });
+		console.warn(
+			e.code === 'ENOENT'
+				? 'qpdf not found, skipping optimization'
+				: `qpdf optimization failed, keeping the unoptimized file: ${e.stderr || e.message}`,
+		);
+	}
+}
+if (values.optimize) await optimize(out);
 
 await browser.close();
 server.close();

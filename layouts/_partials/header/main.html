@@ -3,10 +3,10 @@
 
 <header
 	id="site-header"
-	class="{{ $sticky }} bg-background/80 top-0 z-50 h-(--header-height) px-(--yore-site-padding-x) shadow-[inset_0_-1px_0_0_var(--color-border)] backdrop-blur-xl transition-transform duration-(--dur-300) print:hidden">
-	<div class="flex h-full items-center justify-between gap-4">
+	class="{{ $sticky }} bg-background/80 max-xs:overflow-x-auto top-0 z-50 h-(--header-height) px-(--yore-site-padding-x) shadow-[inset_0_-1px_0_0_var(--color-border)] backdrop-blur-xl transition-transform duration-(--dur-300) print:hidden [&.is-switching_*]:transition-none!">
+	<div class="max-xs:min-w-max flex h-full items-center justify-between gap-4">
 		{{- /* Left header */ -}}
-		<div class="header-left flex h-full min-w-0 items-center gap-2">
+		<div class="header-left max-xs:gap-1 flex h-full min-w-0 items-center gap-2 [.is-measuring_&]:shrink-0">
 			{{- if eq .Type "docs" -}}
 				<button
 					id="docs-drawer-open"
@@ -62,7 +62,9 @@
 			{{- if site.Params.headerShowTitle | default true -}}
 				<a
 					href="{{ site.Home.RelPermalink }}"
-					class="text-foreground notranslate min-w-0 shrink truncate text-xl font-medium"
+					class="notranslate text-foreground {{ if site.Params.Logo -}}
+						max-xs:hidden
+					{{- end }} min-w-0 shrink truncate text-xl font-medium [.is-measuring_&]:shrink-0"
 					translate="no">
 					{{- or site.Params.headerTitle site.Title | safeHTML -}}
 				</a>

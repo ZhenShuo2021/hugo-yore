@@ -111,5 +111,14 @@ random:
 recent:
   show_more: Mehr anzeigen
 require_js: Zur Anzeige muss JavaScript aktiviert sein.
+search:
+  clear: Löschen
+  close: schließen
+  count: '{n} Ergebnisse'
+  error: Suche fehlgeschlagen
+  navigate: navigieren
+  none: Keine Ergebnisse
+  select: auswählen
+  toggle: umschalten
 stale_warning:
   text: Dieser Artikel wurde länger nicht aktualisiert, einige Angaben könnten daher veraltet sein.

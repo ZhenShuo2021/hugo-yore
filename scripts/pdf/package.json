@@ -1,6 +1,6 @@
 {
 	"name": "hugo-yore-pdf",
-	"version": "0.15.3",
+	"version": "0.16.0",
 	"private": true,
 	"description": "Export the hugo-yore documentation as a single PDF.",
 	"license": "MIT",

@@ -7,7 +7,7 @@
 		class="docs-sidebar-container"
 		data-docs-root="{{ (printf "%v" .FirstSection.Path) | xxhash | first 6 }}">
 		<div class="yr-docs-sidebar-panel">
-			{{- if eq site.Params.headerLayout "hideOnScroll" -}}
+			{{- if or (eq site.Params.headerLayout "hideOnScroll") (eq site.Params.headerLayout "sticky") -}}
 				<div
 					class="docs-sidebar-logo flex h-(--header-height) shrink-0 items-center gap-2 overflow-hidden px-4"
 					aria-hidden="true">
@@ -66,8 +66,8 @@
 						</a>
 					{{- end -}}
 				</div>
-			{{- else if eq site.Params.headerLayout "sticky" -}}
-				<div class="h-(--header-height)"></div>
+			{{- else -}}
+				{{- /* empty */ -}}
 			{{- end -}}
 
 

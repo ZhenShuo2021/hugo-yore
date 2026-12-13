@@ -133,7 +133,7 @@ pagefind-summary {
 	.pf-searchbox-input-wrapper::before {
 		width: 0.875rem;
 		height: 0.875rem;
-		top: calc((var(--pf-input-height) - 0.875rem) / 2);
+		top: 50%;
 	}
 
 	.pf-trigger-icon {

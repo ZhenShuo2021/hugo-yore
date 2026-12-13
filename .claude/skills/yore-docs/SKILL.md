@@ -3,11 +3,13 @@ name: yore-docs
 description: Documentation writing rules for hugo-theme-yore exampleSite. Use when writing or reviewing any file under exampleSite/content/. Triggers for new doc pages, doc edits, or any prose written for the theme's documentation site.
 ---
 
+# Yore Docs
+
 ## Structure
 
 Order sections from concept to action:
 
-1. One-sentence intro — what the feature is, no "this guide will show you"
+1. One-sentence intro: what the feature is, no "this guide will show you"
 2. Concept or principle (if non-obvious)
 3. Configuration
 4. Usage / examples
@@ -36,8 +38,7 @@ Section headings: short nouns or gerunds. No full sentences as headings.
 
 ## Admonitions
 
-Use `> [!NOTE]`, `> [!CAUTION]`, `> [!INFO]`, `> [!IMPORTANT]` sparingly — only for genuine warnings or
-non-obvious gotchas that would cause real problems if missed.
+Use `> [!NOTE]`, `> [!CAUTION]`, `> [!INFO]`, `> [!IMPORTANT]` sparingly, only for genuine warnings or non-obvious gotchas that would cause real problems if missed.
 
 ## Prohibited Patterns
 
@@ -54,5 +55,5 @@ non-obvious gotchas that would cause real problems if missed.
 
 Before writing a new doc page, read two existing pages to calibrate tone and density:
 
-- Short feature page: `exampleSite/content/en/docs/70-features/90-favicons/index.md`
-- Long reference page: `exampleSite/content/en/docs/80-advanced/950-customization/index.md`
+- Short feature page: `exampleSite/content/en/docs/200-features/160-favicons/index.md`
+- Long reference page: `exampleSite/content/en/docs/320-advanced/120-customization/index.md`

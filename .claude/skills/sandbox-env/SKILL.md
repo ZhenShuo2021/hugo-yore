@@ -1,31 +1,61 @@
 ---
 name: sandbox-env
-description: Sandbox-only setup for Hugo, Tailwind, and the i18n script. Use only when running inside the sandboxed environment.
+description: Sets up Hugo, Go, and pnpm and builds exampleSite inside the sandboxed environment, where go.dev and proxy.golang.org are blocked. Use only when `/mnt/user-data` exists, before running any Hugo, pnpm, or i18n command.
 ---
 
-All commands below are sandbox-only.
+# Sandbox Environment
+
+Do not run `build.sh` or `hugo mod get`. `go.dev` and `proxy.golang.org` are blocked.
+
+## Setup
+
+Run once. The script installs Hugo (version from `build.sh`), Go from conda-forge, pnpm through corepack, the `zstandard` Python package, and the project dependencies. It is safe to re-run and ends with a `setup ok` line.
 
 ```sh
-# Install Hugo
-HUGO_VERSION=$(grep HUGO_VERSION ./build.sh | head -1 | grep -oP '[\d.]+')
-mkdir -p ~/bin && curl -sL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz" | tar xz -C ~/bin hugo
-export PATH=~/bin:$PATH
+bash "$(git rev-parse --show-toplevel)/.claude/skills/sandbox-env/scripts/setup.sh"
+```
 
-# Install Tailwind and tools
-mkdir -p ~/tw && cd ~/tw && npm init -y && npm i tailwindcss@4 @tailwindcss/cli@4 @tailwindcss/typography @tailwindcss/forms js-yaml lodash prettier@3.9
-ln -s ~/tw/node_modules ~/hugo-yore/node_modules
+In each new shell:
 
-# Build a test site (replaces exampleSite)
-mkdir -p /tmp/testsite/content && cd /tmp/testsite
-printf 'baseURL: http://localhost/\ntitle: test\ntheme: hugo-yore\nthemesDir: /home/claude\n' > hugo.yaml
-printf -- '---\ntitle: home\n---\n' > content/_index.md
-hugo -d /tmp/pub
+```sh
+source "$(git rev-parse --show-toplevel)/.claude/skills/sandbox-env/scripts/env.sh"
+```
 
-# Rebuild CSS
-cd ~/hugo-yore && ~/tw/node_modules/.bin/tailwindcss -i assets/yore/core/tailwind/main.css -o assets/yore/core/tailwind/compiled.css
+Execute `setup.sh`, do not read it. Read it only when it fails.
 
-# i18n (the script's final pnpm step will error, ignore it, run prettier manually)
-node scripts/manage-i18n.js
-~/tw/node_modules/.bin/prettier --no-config --single-quote --tab-width 2 --print-width 112 --prose-wrap always --write i18n/*.yaml
-git checkout scripts/i18n_input.txt
+## Build exampleSite
+
+```sh
+REPO=$(git rev-parse --show-toplevel)
+export HUGO_IGNORELOGS=fetch-fail
+```
+
+Full:
+
+```sh
+hugo -s "$REPO/exampleSite" -d /tmp/example-pub --gc
+```
+
+Fast, English only:
+
+```sh
+HUGO_DISABLELANGUAGES="zh-tw" hugo -s "$REPO/exampleSite" -d /tmp/example-pub --gc
+```
+
+Fast, skip everything except the homepage; used for isolated testing of shortcode rendering (combinable with the English-only variant):
+
+```sh
+HUGO_DISABLEKINDS='["section","page","rss","term","taxonomy"]' hugo -s "$REPO/exampleSite" -d /tmp/example-pub --gc
+```
+
+## Rebuild CSS
+
+```sh
+pnpm build:css
+```
+
+## i18n
+
+```sh
+node scripts/manage-i18n.js && git checkout scripts/i18n_input.txt
 ```

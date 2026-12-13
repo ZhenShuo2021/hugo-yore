@@ -1,6 +1,6 @@
 ---
 name: yore-js
-description: Rules for adding or changing JavaScript in hugo-theme-yore, which swaps pages with AJAX (swup). Use whenever writing, editing or reviewing any JS, adding a component or shortcode behavior, handling events, running per-page logic, or passing Hugo values into JS. Also use when touching main.js, modules.js or route.js.
+description: Rules for adding or changing JavaScript in hugo-theme-yore, which swaps pages with AJAX (swup). Use whenever writing, editing or reviewing any JS, adding a component or shortcode behavior, handling events, running per-page logic, or passing Hugo values into JS. Also use when touching main.js, modules.ts or route.ts.
 ---
 
 # Yore JS
@@ -71,7 +71,7 @@ HTML: `data-module="clock"`. Several names are space separated.
 - Return a cleanup function only for what `signal` cannot cover: timers, observers, library instances.
 - May be `async`. Check `signal.aborted` after each `await`.
 - No "already initialized" flags. Each element mounts once.
-- Load a heavy library inside the module: `await import(params.xxx)` with `import * as params from '@params'`. Its URL and integrity go in `layouts/_partials/head/importmap.html`.
+- Load a heavy library inside the module: `await import(params.xxx)` with `import { Foo } from '@params'`. Its URL and integrity go in `layouts/_partials/head/importmap.html`.
 - The same Hugo Param gates the `main.js` import and the `data-module` output.
 - Elements made by markdown (code blocks, footnotes) cannot carry the attribute. Put the name on `#main-content` through `layouts/_partials/lib/page-modules.html`.
 - A file that only one shortcode or page publishes is not registered. The template puts its URL on the element: `data-module="name" data-module-src="{{ $js.RelPermalink }}"`. The file has `export default (el, { signal }) => cleanup?`.
@@ -80,7 +80,8 @@ Examples: carousel, chart, mermaid, typeit, toc, docs-nav, stale-warning, email,
 
 ## Files
 
+- Sources of `route` and `modules` are `assets/yore/core/js/route.ts` and `modules.ts`, but import them with the `.js` extension, as in the examples above.
 - JS lives in `assets/yore/components/<name>/` or `assets/yore/shortcodes/<name>/`.
-- Hugo values reach JS through `js.Build` params: `import * as params from '@params'`.
+- Hugo values reach JS through `js.Build` params: `import { Foo } from '@params'`.
 - Shared names are unique and greppable: `delegateEvent`, `defineModule`, `registerRouteHook`.
 - Never manually modify `assets/yore/lib`; only make changes through `scripts/post-install.js`.

@@ -111,3 +111,7 @@ Implementation details are in `assets/yore/core/js/critical.js`. The a11y panel 
 - JS variables and functions: camelCase
 - `site.Params` keys: camelCase
 - i18n keys: `group.snake_case_key`
+
+## Vendor
+
+`assets/yore/lib` contains source code vendored from node_modules. Ignore this folder when searching the project.

@@ -1,2 +1,2 @@
-yoreVersion: 0.16.1
+yoreVersion: 0.16.2
 esBuildTarget: ['chrome119', 'firefox122', 'safari17.3']

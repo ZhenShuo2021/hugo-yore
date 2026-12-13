@@ -32,17 +32,20 @@
 				<div class="yr-search-header">
 					<search class="yr-search-input-wrapper">
 						<input
+							id="yr-search-input"
 							class="yr-search-input"
 							type="search"
 							autocomplete="off"
+							autocorrect="off"
+							autocapitalize="none"
+							spellcheck="false"
 							enterkeyhint="search"
 							autofocus
 							aria-label="{{ $title }}"
 							placeholder="{{ $title }}">
-						<button
-							class="yr-search-clear"
-							type="button"
-							hidden>{{ i18n "search.clear" | default "Clear" }}</button>
+						<button class="yr-search-clear" type="button" hidden>
+							{{- i18n "search.clear" | default "Clear" -}}
+						</button>
 					</search>
 					<button
 						class="yr-search-close"

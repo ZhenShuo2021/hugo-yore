@@ -23,7 +23,11 @@
 								{{- $attrs = printf " width=%d height=%d" site.Params.logoWidth site.Params.logoHeight -}}
 							{{- end -}}
 							<div class="flex h-full w-auto flex-shrink-0 items-center py-1">
-								<a href="{{ site.Home.RelPermalink }}" alt="" tabindex="-1" class="flex h-full items-center">
+								<a
+									href="{{ site.Home.RelPermalink }}"
+									aria-hidden="true"
+									tabindex="-1"
+									class="flex h-full items-center">
 									{{- if $logoDark -}}
 										<img
 											src="{{ $logo.RelPermalink }}"

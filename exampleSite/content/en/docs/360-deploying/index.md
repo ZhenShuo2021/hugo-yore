@@ -13,7 +13,7 @@ Before deploying, make sure your site builds locally with `hugo` without errors.
 
 ## Deploy to GitHub Pages
 
-GitHub Pages builds your site using GitHub Actions. The workflow installs Hugo, runs Pagefind, builds the PDF, and publishes the result. Your repository must be hosted on GitHub.
+GitHub Pages builds your site using GitHub Actions.
 
 1. In your repository, go to **Settings > Pages**.
 
@@ -22,7 +22,7 @@ GitHub Pages builds your site using GitHub Actions. The workflow installs Hugo, 
 3. Create `.github/workflows/deploy.yml`. The workflow has two jobs: `build` checks out the repo, installs Hugo, Node dependencies and Playwright, builds the site, runs Pagefind, generates the PDF, and uploads the output as an artifact. `deploy` then publishes that artifact to GitHub Pages.
 
     ```yaml {title=".github/workflows/deploy.yml"}
-    name: Deploy to GitHub Pages
+    name: Build and deploy
     on:
       push:
         branches:
@@ -35,15 +35,17 @@ GitHub Pages builds your site using GitHub Actions. The workflow installs Hugo, 
       id-token: write
 
     concurrency:
-      group: pages
+      group: build-${{ github.ref }}
       cancel-in-progress: false
-
+    defaults:
+      run:
+        shell: bash
     jobs:
       build:
         runs-on: ubuntu-latest
-        environment:
-          name: github-pages
-          url: ${{ steps.deployment.outputs.page_url }}
+        permissions:
+          contents: read
+          pages: read
         env:
           GO_VERSION: 1.25.0  # matches the version in go.mod
           HUGO_VERSION: 0.166.0  # 0.172.0 if using Hugo's built-in search
@@ -67,12 +69,12 @@ GitHub Pages builds your site using GitHub Actions. The workflow installs Hugo, 
               cache: 'npm'
 
           - name: Setup Go
-            uses: actions/setup-go@v5
+            uses: actions/setup-go@v7
             with:
               go-version: ${{ env.GO_VERSION }}
 
           - name: Setup Hugo
-            uses: peaceiris/actions-hugo@v3.0.0
+            uses: peaceiris/actions-hugo@v3
             with:
               hugo-version: ${{ env.HUGO_VERSION }}
               extended: true
@@ -80,14 +82,24 @@ GitHub Pages builds your site using GitHub Actions. The workflow installs Hugo, 
           - name: Install dependencies
             run: npm ci --ignore-scripts
 
-          - name: Install Playwright
-            run: npx playwright install --with-deps chromium
-
           - name: Build
-            run: hugo build --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/" && npx pagefind --site public
+            run: hugo build --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
-          - name: Build PDF
-            run: node scripts/build-pdf.js --site public --start /docs/ --out public/docs.pdf --base "${{ steps.pages.outputs.base_url }}/"
+          - name: Pagefind
+            run: npx pagefind --site public
+
+          - name: Install Chromium for Playwright
+            run: npx --no-install playwright install --with-deps chromium
+
+          - name: Install qpdf
+            run: sudo apt-get update && sudo apt-get install -y qpdf
+
+          - name: Build PDFs
+            run: |
+              # Reproducible creation/modification dates
+              export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+              npm run pdf
+              ls -lh public/pdf
 
           - name: Upload artifact
             uses: actions/upload-pages-artifact@v5
@@ -98,6 +110,12 @@ GitHub Pages builds your site using GitHub Actions. The workflow installs Hugo, 
       deploy:
         needs: build
         runs-on: ubuntu-latest
+        concurrency:
+          group: pages
+          cancel-in-progress: false
+        permissions:
+          pages: write
+          id-token: write
         environment:
           name: github-pages
           url: ${{ steps.deployment.outputs.page_url }}

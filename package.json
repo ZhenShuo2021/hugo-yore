@@ -20,7 +20,7 @@
 	"license": "MIT",
 	"scripts": {
 		"build:css": "tailwindcss -i ./assets/yore/core/tailwind/main.css -o ./assets/yore/core/tailwind/compiled.css",
-		"build:hugo": "hugo --minify -s exampleSite --baseURL https://yore.zsl0621.cc/ && pnpm run pagefind --site exampleSite/public",
+		"build:hugo": "hugo --minify -s exampleSite --baseURL https://yore.zsl0621.cc/",
 		"search": "pnpm pagefind --site exampleSite/public",
 		"dev": "concurrently 'pnpm dev:hugo' 'pnpm dev:css'",
 		"dev:css": "tailwindcss -i ./assets/yore/core/tailwind/main.css -o ./assets/yore/core/tailwind/compiled.css -w",

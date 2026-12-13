@@ -26,18 +26,58 @@
 #yr-search[open] {
 	display: flex;
 }
+
+/* animation */
+/* #yr-search {
+	opacity: 0;
+	transition:
+		opacity var(--dur-200) ease,
+		translate var(--dur-200) ease,
+		overlay var(--dur-200) ease allow-discrete,
+		display var(--dur-200) ease allow-discrete;
+}
+@media not (prefers-reduced-motion: reduce) {
+	html:where(:not([data-a11y-reduce-motion])) #yr-search {
+		translate: 0 -0.5rem;
+	}
+}
 #yr-search::backdrop {
-	background: rgb(0 0 0 / 0.4);
+	opacity: 0;
+	transition:
+		opacity var(--dur-200) ease,
+		overlay var(--dur-200) ease allow-discrete,
+		display var(--dur-200) ease allow-discrete;
+}
+#yr-search[open]:where(:not([data-closing])) {
+	opacity: 1;
+	translate: none;
+	@starting-style {
+		opacity: 0;
+		@media not (prefers-reduced-motion: reduce) {
+			html:where(:not([data-a11y-reduce-motion])) & {
+				translate: 0 -0.5rem;
+			}
+		}
+	}
+	&::backdrop {
+		opacity: 1;
+		@starting-style {
+			opacity: 0;
+		}
+	}
+} */
+
+#yr-search::backdrop {
+	background: #000;
 	overscroll-behavior: contain;
 }
-html[data-theme='dark'] #yr-search {
-	color-scheme: dark;
-}
-html[data-theme='dark'] #yr-search::backdrop {
-	background: rgb(0 0 0 / 0.65);
-}
-html[data-theme='light'] #yr-search {
-	color-scheme: light;
+@media not (prefers-reduced-transparency: reduce) {
+	html:not([data-a11y-reduce-transparency]) #yr-search::backdrop {
+		background: rgb(0 0 0 / 0.4);
+	}
+	html:not([data-a11y-reduce-transparency])[data-theme='dark'] #yr-search::backdrop {
+		background: rgb(0 0 0 / 0.65);
+	}
 }
 
 /* close icon: the glyph is a mask so it follows the text color */
@@ -183,7 +223,7 @@ html[data-theme='light'] #yr-search {
 	background: var(--yr-search-selected);
 }
 .yr-search-result:focus-within::after {
-	content: '↵';
+	content: '↵' / '';
 	position: absolute;
 	inset-inline-end: 14px;
 	top: 12px;
@@ -225,10 +265,12 @@ html[data-theme='light'] #yr-search {
 	border-radius: 3px;
 	background: var(--yr-search-mark);
 	color: inherit;
+	text-decoration: underline;
 }
 ::highlight(yr-search) {
 	background-color: var(--yr-search-mark);
 	color: inherit;
+	text-decoration: underline;
 }
 
 /* footer: keyboard hints, always visible */
@@ -268,6 +310,11 @@ html[data-theme='light'] #yr-search {
 		display: none;
 	}
 }
+@media (pointer: coarse) {
+	.yr-search-clear {
+		min-block-size: 2.75rem;
+	}
+}
 
 /* mobile, 40rem grows with text scale */
 @media (max-width: 40rem) {
@@ -302,24 +349,13 @@ html[data-theme='light'] #yr-search {
 	}
 }
 
-/* a11y: high-contrast */
-html[data-a11y-high-contrast] #yr-search,
-html[data-a11y-high-contrast] #yr-search * {
-	background-color: #000;
-	color: #ff0;
-	border-color: #ff0;
-}
-html[data-a11y-high-contrast] #yr-search .yr-search-close::before {
-	background-color: #ff0;
-}
-html[data-a11y-high-contrast] #yr-search .yr-search-result:focus-within {
-	outline: 2px solid #ff0;
-}
-html[data-a11y-high-contrast] #yr-search mark {
-	background-color: #ff0;
-	color: #000;
-}
-html[data-a11y-high-contrast] ::highlight(yr-search) {
-	background-color: #ff0;
-	color: #000;
+@media (forced-colors: active) {
+	.yr-search-input-wrapper::before,
+	.yr-search-close::before {
+		background-color: CanvasText;
+	}
+	::highlight(yr-search) {
+		background-color: Highlight;
+		color: HighlightText;
+	}
 }

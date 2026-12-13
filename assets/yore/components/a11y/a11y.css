@@ -1,4 +1,5 @@
 @import './high-contrast.css';
+@import '../search/search-hugo-a11y.css';
 
 /* drawer */
 .a11y-drawer {

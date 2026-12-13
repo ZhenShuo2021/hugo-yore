@@ -1,0 +1,74 @@
+/* imported by assets/yore/components/a11y/a11y.css */
+/* high-contrast */
+@media (prefers-contrast: more) and (forced-colors: none) {
+	html:root #yr-search,
+	html:root #yr-search * {
+		background-color: #000;
+		color: #ff0;
+		border-color: #ff0;
+	}
+	html:root #yr-search .yr-search-close::before {
+		background-color: #ff0;
+	}
+	html:root #yr-search .yr-search-result:focus-within {
+		outline: 2px solid #ff0;
+	}
+	html:root #yr-search mark {
+		background-color: #ff0;
+		color: #000;
+	}
+	html:root ::highlight(yr-search) {
+		background-color: #ff0;
+		color: #000;
+	}
+	html:root #yr-search .yr-search-input-wrapper::before {
+		background-color: #ff0;
+	}
+	html:root #yr-search .yr-search-input::placeholder,
+	html:root #yr-search .yr-search-result:focus-within::after {
+		color: #ff0;
+	}
+	html:root #yr-search .yr-search-body {
+		scrollbar-color: #ff0 #000;
+	}
+}
+html[data-a11y-high-contrast] #yr-search,
+html[data-a11y-high-contrast] #yr-search * {
+	background-color: #000;
+	color: #ff0;
+	border-color: #ff0;
+}
+html[data-a11y-high-contrast] #yr-search .yr-search-close::before {
+	background-color: #ff0;
+}
+html[data-a11y-high-contrast] #yr-search .yr-search-result:focus-within {
+	outline: 2px solid #ff0;
+}
+html[data-a11y-high-contrast] #yr-search mark {
+	background-color: #ff0;
+	color: #000;
+}
+html[data-a11y-high-contrast] ::highlight(yr-search) {
+	background-color: #ff0;
+	color: #000;
+}
+html[data-a11y-high-contrast] #yr-search .yr-search-input-wrapper::before {
+	background-color: #ff0;
+}
+html[data-a11y-high-contrast] #yr-search .yr-search-input::placeholder,
+html[data-a11y-high-contrast] #yr-search .yr-search-result:focus-within::after {
+	color: #ff0;
+}
+html[data-a11y-high-contrast] #yr-search .yr-search-body {
+	scrollbar-color: #ff0 #000;
+}
+
+/* reduce-transparency */
+@media (prefers-reduced-transparency: reduce) {
+	html:root #yr-search::backdrop {
+		background: #000;
+	}
+}
+html[data-a11y-reduce-transparency]:root #yr-search::backdrop {
+	background: #000;
+}

@@ -18,7 +18,7 @@
 /* features */
 {{ if site.Params.searchEnabled }}
   {{ if eq site.Params.searchBackend "hugo" }}
-    @import "../../components/search/search-hugo.css";
+    @import "../../components/search/search-hugo.css" layer(yore);
   {{ else }}
     @import "../../components/search/search.css";
   {{ end }}

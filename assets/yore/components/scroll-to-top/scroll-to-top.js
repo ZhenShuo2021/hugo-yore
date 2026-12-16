@@ -10,6 +10,12 @@ function init() {
 
 	btn.addEventListener('click', function () {
 		window.scrollTo({ top: 0, behavior: 'instant' });
+
+		const main = document.getElementById('main-content') || document.getElementById('kg-root');
+		if (!main) return;
+		const target = main.querySelector('h1') || main;
+		target.tabIndex = -1;
+		target.focus({ preventScroll: true });
 	});
 
 	// https://github.com/GoogleChrome/modern-web-guidance/blob/2b4aa13a/skills/modern-web-guidance/guides/ui-components/progress-ring.md

@@ -169,6 +169,12 @@ if (modal) {
 		clearHighlight();
 	};
 	modal.addEventListener('close', reset);
+	new MutationObserver(() => {
+		const root = document.documentElement;
+		const gap = modal.open ? `${innerWidth - root.clientWidth}px` : '';
+		root.style.paddingRight = gap;
+		root.style.overflow = modal.open ? 'hidden' : '';
+	}).observe(modal, { attributeFilter: ['open'] });
 
 	const open = () => {
 		if (modal.open) return;

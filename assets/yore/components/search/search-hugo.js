@@ -286,7 +286,9 @@ if (modal) {
 		}
 	});
 	// a chosen result is followed by swup, close the dialog right away
+	// cmd/ctrl + click opens a new tab, so the modal stays open
 	list.addEventListener('click', (e) => {
+		if (e.metaKey || e.ctrlKey) return;
 		if (e.target.closest('a.yr-search-link')) modal.close();
 	});
 

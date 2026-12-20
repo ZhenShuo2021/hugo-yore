@@ -1,7 +1,7 @@
 {
 	"name": "hugo-yore-theme",
 	"type": "module",
-	"version": "0.16.2",
+	"version": "0.16.3",
 	"description": "yore theme for Hugo.",
 	"keywords": [
 		"hugo",

@@ -14,7 +14,7 @@ importers:
     devDependencies:
       '@ZhenShuo2021/prettier-plugin-go-template':
         specifier: github:ZhenShuo2021/prettier-plugin-go-template#v0.0.4
-        version: https://codeload.github.com/ZhenShuo2021/prettier-plugin-go-template/tar.gz/970ec15e623d800ac6ff6093e8dc1892d461a03b(prettier@3.10.3)
+        version: git+https://git@github.com:ZhenShuo2021/prettier-plugin-go-template.git#970ec15e623d800ac6ff6093e8dc1892d461a03b(prettier@3.10.3)
       '@awmottaz/prettier-plugin-void-html':
         specifier: ^3.0.0
         version: 3.0.0(prettier@3.10.3)
@@ -91,8 +91,8 @@ importers:
         specifier: ^0.8.1
         version: 0.8.1(prettier@3.10.3)
       rumdl:
-        specifier: ^0.4.1
-        version: 0.4.1
+        specifier: ^0.4.4
+        version: 0.4.4
       swup:
         specifier: ^4.10.0
         version: 4.10.0
@@ -105,8 +105,8 @@ importers:
 
 packages:
 
-  '@ZhenShuo2021/prettier-plugin-go-template@https://codeload.github.com/ZhenShuo2021/prettier-plugin-go-template/tar.gz/970ec15e623d800ac6ff6093e8dc1892d461a03b':
-    resolution: {gitHosted: true, tarball: https://codeload.github.com/ZhenShuo2021/prettier-plugin-go-template/tar.gz/970ec15e623d800ac6ff6093e8dc1892d461a03b}
+  '@ZhenShuo2021/prettier-plugin-go-template@git+https://git@github.com:ZhenShuo2021/prettier-plugin-go-template.git#970ec15e623d800ac6ff6093e8dc1892d461a03b':
+    resolution: {commit: 970ec15e623d800ac6ff6093e8dc1892d461a03b, repo: git@github.com:ZhenShuo2021/prettier-plugin-go-template.git, type: git}
     version: 0.0.4
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
@@ -428,50 +428,50 @@ packages:
     resolution: {integrity: sha512-7FNeNl8NCE7aINx7WXiKQrPYZWC/hvrTsmk6zmxbI7LTXE7hVek/n8AfVgpe2y82zl3w0HvCHN0bVKMBoJcC0w==}
     engines: {node: '>= 10.0.0'}
 
-  '@rumdl/cli-darwin-arm64@0.4.1':
-    resolution: {integrity: sha512-eIMrigf6/39erxKHWwHF32vL3N9ixieBdGUpUKwHZXZDu564OSP7hfS1xRkX0gi13tX2LC/WPCfx5QoVFupuNg==}
+  '@rumdl/cli-darwin-arm64@0.4.4':
+    resolution: {integrity: sha512-AG8P0p1V2zWYMT+iFDJJo6hKMaHKpCANP5g7K1hfDg7GJYl5wUnPtxyrCVCfAQCSp27X9M9x+aGaFi9jMTpEng==}
     engines: {node: '>=18.0.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@rumdl/cli-darwin-x64@0.4.1':
-    resolution: {integrity: sha512-ww0Z2hxyZIHTF6s0i1RDrMhJSCR7DvGCwunKYHeECDjn1/XgR7MWM8p4fJIT1D7L3DmFSz4rbXqj/6pXOia69w==}
+  '@rumdl/cli-darwin-x64@0.4.4':
+    resolution: {integrity: sha512-8PxUBFLPh/1rb5t7h4bg7QeZOGxymVdc9HDbk7qHxtKOHxPmMVnNbUUijI1PrXbqmX3fOmBgBUz71CdpAYJNMQ==}
     engines: {node: '>=18.0.0'}
     cpu: [x64]
     os: [darwin]
 
-  '@rumdl/cli-linux-arm64-musl@0.4.1':
-    resolution: {integrity: sha512-PII0BcDsqeFdzDsL0JYwEuTIxkr6Y5DJnqTxgDZ05Vpep8H8tz0NS5jnadQJg4Xt0sIFK2zL+dd5HGfm2lhB3A==}
+  '@rumdl/cli-linux-arm64-musl@0.4.4':
+    resolution: {integrity: sha512-/Tvlivy1KoeX2q4hIYzPfChmUMExiWeYi57Ep9KEJ1+k86nFGIW3yZh5HmOwPTY1w/jHQtBojZwXgP50b3MP1Q==}
     engines: {node: '>=18.0.0'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@rumdl/cli-linux-arm64@0.4.1':
-    resolution: {integrity: sha512-X/zprhbWV/0DKOJ72YHUyEhReSiyKSZ+SRWCMWTEZjI21nFvXGLRdm5RRr5T4uTxP1L9NfkPilK1RcSxTlpy3g==}
+  '@rumdl/cli-linux-arm64@0.4.4':
+    resolution: {integrity: sha512-oA+omUC/S6l4YPQLIAIvFdx0xKlkKWM7o5FI/FszJ3pYXlQoCzztLclpwXRAI+WB7gHwa6T7QNp36CR6Z6qT6Q==}
     engines: {node: '>=18.0.0'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@rumdl/cli-linux-x64-musl@0.4.1':
-    resolution: {integrity: sha512-5zOXRHzEJzmO0hBULaQeQg0Uzh+VMQVHKkY5cYEIMhHbuHXWnABIQxoOCIJaMdEyEeYj/ihlL9ULuhwQR3WI7w==}
+  '@rumdl/cli-linux-x64-musl@0.4.4':
+    resolution: {integrity: sha512-EF41rmQU/W34nZMztHStVCy/6pbOsYwsuxyNz08cMIvKJZMAk7Iq2hUN7HwHtnIqqF5lcm0CVU9tLOLbZkfR7w==}
     engines: {node: '>=18.0.0'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@rumdl/cli-linux-x64@0.4.1':
-    resolution: {integrity: sha512-x7C4rKf4o3RQKIl8VKedMRPhGGlKlhzjNfbCeDvN0MR/wUN2TlNHkbK0sp89ymhhgLcSNMgwTIYBuvpi24+PVA==}
+  '@rumdl/cli-linux-x64@0.4.4':
+    resolution: {integrity: sha512-WlEdmbT2j2kmqOGFlsymgPSdExQt0n8bbSCri/8fOQhq6mATzAM52otttE0/NG4+DQEOWYmZplgVu4zqsJEUAw==}
     engines: {node: '>=18.0.0'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@rumdl/cli-win32-x64@0.4.1':
-    resolution: {integrity: sha512-eyJPWuilUIUstaSmLwULQbWAOuenrtaCeSUM+KsV853q5Tr+ftWrVCntNbyExG9EegsgtZm71/oiFw1O+JU0Aw==}
+  '@rumdl/cli-win32-x64@0.4.4':
+    resolution: {integrity: sha512-5Bbuf+huz6eBwREK68DbjDsg2x5/KBEAtpErR7vg9USLj0MSxj0pXX6YVfWru4qvy2x3BIQouVVwXOOFSx0P7g==}
     engines: {node: '>=18.0.0'}
-    cpu: [x64]
+    cpu: [x64, arm64]
     os: [win32]
 
   '@sindresorhus/merge-streams@4.0.0':
@@ -958,8 +958,8 @@ packages:
     resolution: {integrity: sha512-g6QUff04oZpHs0eG5p83rFLhHeV00ug/Yf9nZM6fLeUrPguBTkTQOdpAWWspMh55TZfVQDPaN3NQJfbVRAxdIw==}
     engines: {iojs: '>=1.0.0', node: '>=0.10.0'}
 
-  rumdl@0.4.1:
-    resolution: {integrity: sha512-oKEpvUQr81nBCRHjHgqWiHjsqhOlyY82QT6smvyOocmc/ZqeA0bFYd/a2AgJeVwDPbdGe69fnOukqVH7mCOxnw==}
+  rumdl@0.4.4:
+    resolution: {integrity: sha512-nnAcrFQfSP8j65haDCu0LWEJ3Y5MSHOJxkCkiUxbd6OtTxX9X2AYVoe6yVzbWIFYrm8Nicwr9qLNbrZY/zYQYg==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -1072,7 +1072,7 @@ packages:
 
 snapshots:
 
-  '@ZhenShuo2021/prettier-plugin-go-template@https://codeload.github.com/ZhenShuo2021/prettier-plugin-go-template/tar.gz/970ec15e623d800ac6ff6093e8dc1892d461a03b(prettier@3.10.3)':
+  '@ZhenShuo2021/prettier-plugin-go-template@git+https://git@github.com:ZhenShuo2021/prettier-plugin-go-template.git#970ec15e623d800ac6ff6093e8dc1892d461a03b(prettier@3.10.3)':
     dependencies:
       prettier: 3.10.3
       ulid: 3.0.2
@@ -1272,25 +1272,25 @@ snapshots:
       '@parcel/watcher-win32-arm64': 2.6.0
       '@parcel/watcher-win32-x64': 2.6.0
 
-  '@rumdl/cli-darwin-arm64@0.4.1':
+  '@rumdl/cli-darwin-arm64@0.4.4':
     optional: true
 
-  '@rumdl/cli-darwin-x64@0.4.1':
+  '@rumdl/cli-darwin-x64@0.4.4':
     optional: true
 
-  '@rumdl/cli-linux-arm64-musl@0.4.1':
+  '@rumdl/cli-linux-arm64-musl@0.4.4':
     optional: true
 
-  '@rumdl/cli-linux-arm64@0.4.1':
+  '@rumdl/cli-linux-arm64@0.4.4':
     optional: true
 
-  '@rumdl/cli-linux-x64-musl@0.4.1':
+  '@rumdl/cli-linux-x64-musl@0.4.4':
     optional: true
 
-  '@rumdl/cli-linux-x64@0.4.1':
+  '@rumdl/cli-linux-x64@0.4.4':
     optional: true
 
-  '@rumdl/cli-win32-x64@0.4.1':
+  '@rumdl/cli-win32-x64@0.4.4':
     optional: true
 
   '@sindresorhus/merge-streams@4.0.0': {}
@@ -1671,15 +1671,15 @@ snapshots:
 
   reusify@1.1.0: {}
 
-  rumdl@0.4.1:
+  rumdl@0.4.4:
     optionalDependencies:
-      '@rumdl/cli-darwin-arm64': 0.4.1
-      '@rumdl/cli-darwin-x64': 0.4.1
-      '@rumdl/cli-linux-arm64': 0.4.1
-      '@rumdl/cli-linux-arm64-musl': 0.4.1
-      '@rumdl/cli-linux-x64': 0.4.1
-      '@rumdl/cli-linux-x64-musl': 0.4.1
-      '@rumdl/cli-win32-x64': 0.4.1
+      '@rumdl/cli-darwin-arm64': 0.4.4
+      '@rumdl/cli-darwin-x64': 0.4.4
+      '@rumdl/cli-linux-arm64': 0.4.4
+      '@rumdl/cli-linux-arm64-musl': 0.4.4
+      '@rumdl/cli-linux-x64': 0.4.4
+      '@rumdl/cli-linux-x64-musl': 0.4.4
+      '@rumdl/cli-win32-x64': 0.4.4
 
   run-parallel@1.2.0:
     dependencies:

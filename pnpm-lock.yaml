@@ -31,8 +31,8 @@ importers:
         specifier: ^4.1.1
         version: 4.1.1
       '@swup/head-plugin':
-        specifier: ^2.3.1
-        version: 2.3.1(swup@4.10.0)
+        specifier: ^2.3.2
+        version: 2.3.2(swup@4.10.0)
       '@swup/plugin':
         specifier: ^4.0.0
         version: 4.0.0
@@ -478,8 +478,8 @@ packages:
     resolution: {integrity: sha512-tlqY9xq5ukxTUZBmoOp+m61cqwQD5pHJtFY3Mn8CA8ps6yghLH/Hw8UPdqg4OLmFW3IFlcXnQNmo/dh8HzXYIQ==}
     engines: {node: '>=18'}
 
-  '@swup/head-plugin@2.3.1':
-    resolution: {integrity: sha512-kdv60fO9c0/3+K40f7Fj/uV34nSuuPeCsld83J5uVVFizOmoovA737C5M1Iqac5Spf2GLU7q+mhN6AbohSIBjA==}
+  '@swup/head-plugin@2.3.2':
+    resolution: {integrity: sha512-NYT6ovZWBGgvIaLlR9RgGs01VUXL4Eq5Q958rfqzsA1Sq2TKvjxmAb1GDQCjDx3ukXmV+9o8yXlBiWCS0QzSAg==}
     peerDependencies:
       swup: ^4.6.0
 
@@ -1295,7 +1295,7 @@ snapshots:
 
   '@sindresorhus/merge-streams@4.0.0': {}
 
-  '@swup/head-plugin@2.3.1(swup@4.10.0)':
+  '@swup/head-plugin@2.3.2(swup@4.10.0)':
     dependencies:
       '@swup/plugin': 4.0.0
       swup: 4.10.0

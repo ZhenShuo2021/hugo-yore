@@ -53,7 +53,7 @@
 		"@mathjax/mathjax-mhchem-font-extension": "^4.1.1",
 		"@mathjax/mathjax-newcm-font": "^4.1.1",
 		"@mathjax/mathjax-tex-font": "^4.1.1",
-		"@swup/head-plugin": "^2.3.1",
+		"@swup/head-plugin": "^2.3.2",
 		"@swup/plugin": "^4.0.0",
 		"@swup/preload-plugin": "^3.2.12",
 		"@tailwindcss/cli": "^4.3.5",
